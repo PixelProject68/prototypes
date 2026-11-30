@@ -1720,6 +1720,11 @@ input, textarea {
 .nav a.on:hover {
   text-decoration: none
 }
+/* мобилка (Figma 390×844) */
+.nav:has([data-ab]) {
+  left: auto;
+  right: 205px
+}
 /* мобилка: подвал с кнопкой. Контент не срезается по линии, а уходит под размытие, которое плавно нарастает книзу (два слоя: слабое и сильное) */
 .mfoot {
   display: none
