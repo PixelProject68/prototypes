@@ -1546,6 +1546,102 @@ body.demo #demo {
 .app.m .scr[data-s=done]:has(.dl:not([hidden])) .rlink {
   bottom: 92px
 }
+/* 01.12: ссылки «Успеха» одного вида (Оля: «разными шрифтами – и размер, и цвет»): десктоп 18/24, мобилка 16/24, Medium, цвет текста, иконка 20 / 18, наведение – подчёркивание */
+.scr[data-s=done] :is(.lnk, .rlink) {
+  height: 24px;
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 500;
+  letter-spacing: -.01em;
+  color: var(--ink);
+  gap: 12px
+}
+.scr[data-s=done] :is(.lnk, .rlink) svg {
+  width: 20px;
+  height: 20px
+}
+.scr[data-s=done] .lnk:hover {
+  opacity: 1
+}
+.scr[data-s=done] .rlink:hover {
+  color: var(--ink)
+}
+.app:not(.m) .scr[data-s=done] .rlink {
+  top: 549px
+}
+.app:not(.m) .scr[data-s=done].nolnk .rlink {
+  top: 509px
+}
+.app:not(.m) .scr[data-s=done].v .rlink {
+  top: 524px
+}
+.app:not(.m) .scr[data-s=done]:has(.dl:not([hidden])) .rlink {
+  top: 585px
+}
+.again {
+  position: absolute;
+  left: 1280px;
+  top: 740px;
+  width: 120px;
+  height: 120px;
+  padding: 0 12px;
+  border-radius: 50%;
+  line-height: 20px;
+  text-align: center
+}
+.app.m .again {
+  left: 28px;
+  right: 28px;
+  top: auto;
+  bottom: 20px;
+  width: auto;
+  height: 52px;
+  padding: 0;
+  border-radius: 26px
+}
+.app.m .scr[data-s=done] :is(.lnk, .rlink) {
+  left: 0;
+  right: 0;
+  top: auto;
+  justify-content: center;
+  font-size: 16px;
+  gap: 10px
+}
+.app.m .scr[data-s=done] :is(.lnk, .rlink) svg {
+  width: 18px;
+  height: 18px
+}
+.app.m .scr[data-s=done] .rlink {
+  bottom: 92px
+}
+.app.m .scr[data-s=done] .lnk {
+  bottom: 128px
+}
+.app.m .scr[data-s=done] .dl {
+  bottom: 84px
+}
+.app.m .scr[data-s=done]:has(.dl:not([hidden])) .rlink, .app.m .scr[data-s=done].v .rlink {
+  bottom: 156px
+}
+.app.m .scr[data-s=done] .lbox {
+  left: 28px;
+  right: 28px;
+  width: auto;
+  top: auto;
+  bottom: 84px;
+  height: 52px;
+  padding: 0 12px 0 20px;
+  font-size: 16px;
+  font-weight: 500
+}
+.app.m .scr[data-s=done] .lbox button {
+  width: 36px;
+  height: 36px
+}
+.app.m .scr[data-s=done] .lbox svg {
+  width: 20px;
+  height: 20px
+}
 .app.m .dl .pill, .app.m .dl.pill {
   width: auto;
   height: 52px;

@@ -64,7 +64,7 @@
       frame.style.setProperty('--s', sc);
       frame.style.setProperty('--W', W + 'px');
       frame.style.setProperty('--H', H + 'px');
-      frame.style.setProperty('--dy', ((H + 36) / 2 - 130) + 'px');
+      frame.style.setProperty('--dy', Math.min((H + 36) / 2 - 130, H - 472) + 'px');
       frame.style.setProperty('--hc', (H / 2) + 'px');
       frame.style.setProperty('--vo', Math.max(0, (H - 844) / 2) + 'px')
     } else {
@@ -103,7 +103,7 @@
       const cx = W / 2;
       return sc === 'done' ? {
         cx,
-        cy: (H + 36) / 2 - 130 + 58,
+        cy: Math.min((H + 36) / 2 - 130, H - 472) + 58,
         d: 116,
         op: 1
       } : {
@@ -677,7 +677,7 @@ ${strip(p+'el',130,100.89,.606,-.796,7,'#fff',.22)}${strip(p+'er',390,100.89,-.6
         };
       case 'd':
         return {
-          t: `Подарок улетел к вам на ${S.email||USER_EMAIL}!\nЧек мы отправили туда же.`
+          t: `Подарок улетел к вам на ${S.email||USER_EMAIL}!\nЧек мы отправили туда же`
         }
     }
   }
@@ -783,6 +783,9 @@ ${strip(p+'el',130,100.89,.606,-.796,7,'#fff',.22)}${strip(p+'er',390,100.89,-.6
     }, 1800)
   };
   const ICON_COPY = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="5.5" width="8" height="8" rx="1.8"/><path d="M10.5 3.8V3.5a1.5 1.5 0 0 0-1.5-1.5H3.8A1.8 1.8 0 0 0 2 3.8V9a1.5 1.5 0 0 0 1.5 1.5H4"/></svg>';
+  $('#again').onclick = () => {
+    location.href = '../?design'
+  };
   $('#dl').onclick = () => {
     const b = $('#dl');
     b.classList.add('done');

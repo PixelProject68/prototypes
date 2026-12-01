@@ -50,7 +50,7 @@
       frame.style.setProperty('--s', sc);
       frame.style.setProperty('--W', W + 'px');
       frame.style.setProperty('--H', H + 'px');
-      frame.style.setProperty('--dy', ((H + 36) / 2 - 130) + 'px');
+      frame.style.setProperty('--dy', Math.min((H + 36) / 2 - 130, H - 472) + 'px');
       frame.style.setProperty('--hc', (H / 2) + 'px');
       frame.style.setProperty('--vo', Math.max(0, (H - 844) / 2) + 'px')
     } else {
