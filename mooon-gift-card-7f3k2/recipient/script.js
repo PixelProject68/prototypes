@@ -714,14 +714,52 @@
     $('#cons').setAttribute('aria-checked', S.consent);
     $('#cons2').classList.toggle('on', S.ads);
     $('#cons2').setAttribute('aria-checked', S.ads);
+    if (S.consent || !S.pdf) recErr(false);
     $$('#more input,#more button').forEach(x => x.tabIndex = S.pdf ? 0 : -1)
+  }
+  /* 01.12: тряска карточки согласия – затухающая, по горизонтали, 380 мс; при reduced motion – только красная ошибка */
+  function consShake(el) {
+    if (!el || !el.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    el.animate([{
+      transform: 'translateX(0)'
+    }, {
+      transform: 'translateX(-8px)',
+      offset: .14
+    }, {
+      transform: 'translateX(7px)',
+      offset: .32
+    }, {
+      transform: 'translateX(-5px)',
+      offset: .5
+    }, {
+      transform: 'translateX(3px)',
+      offset: .68
+    }, {
+      transform: 'translateX(-1px)',
+      offset: .85
+    }, {
+      transform: 'translateX(0)'
+    }], {
+      duration: 380,
+      easing: 'ease-out'
+    })
+  }
+
+  function recErr(on) {
+    $('.scr[data-s="recipient"]').classList.toggle('rcerr', on);
+    $('#cons').classList.toggle('err', on);
+    $('#rErr').classList.toggle('on', on)
   }
   const recOk = () => S.pdf ? (mailOk(S.email) && S.consent) : (phoneOk() && (S.surprise || S.from.trim().length > 0));
 
   function recHint() { // show what is wrong after a failed attempt
     if (!S.pdf && !phoneOk()) $('#fPhone').classList.add('bad');
     if (S.pdf && !mailOk(S.email)) $('#fMail').classList.add('bad');
-    if (!S.pdf && !S.surprise && !S.from.trim()) $('#fFrom').classList.add('bad')
+    if (!S.pdf && !S.surprise && !S.from.trim()) $('#fFrom').classList.add('bad');
+    if (S.pdf && !S.consent) {
+      recErr(true);
+      consShake($('#cons'))
+    }
   }
   $('#from').addEventListener('input', () => $('#fFrom').classList.remove('bad'));
 

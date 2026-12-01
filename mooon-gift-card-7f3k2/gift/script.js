@@ -691,7 +691,7 @@ ${strip(p+'el',130,100.89,.606,-.796,7,'#fff',.22)}${strip(p+'er',390,100.89,-.6
     const f = t => {
       const dt = Math.min(.034, Math.max(0, (t - last) / 1000));
       last = t;
-      const keep = ['open', 'woow', 'msg', 'card'].includes(S.screen);
+      const keep = ['open', 'woow', 'msg', 'card', 'done'].includes(S.screen);
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.clearRect(0, 0, cfx.width, cfx.height);
       ctx.setTransform(s * dpr, 0, 0, s * dpr, 0, 0);

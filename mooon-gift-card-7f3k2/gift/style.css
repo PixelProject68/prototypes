@@ -424,6 +424,7 @@ input, textarea {
   transition-duration: .22s;
   transition-delay: 0s
 }
+/* 01.12: вход «Успеха» – каскад после конфетти; только пока на экране класс .enter (1,6 с) */
 .ttl {
   position: absolute;
   font-size: 40px;

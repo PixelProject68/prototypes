@@ -449,6 +449,56 @@ input, textarea {
   transition-duration: .22s;
   transition-delay: 0s
 }
+/* 01.12: вход «Успеха» – каскад после конфетти; только пока на экране класс .enter (1,6 с) */
+.scr[data-s=done].enter:not(.in) [data-a] {
+  transform: translateY(20px)
+}
+.app:not(.m) .scr[data-s=done].enter:not(.in) .again {
+  transform: scale(.8)
+}
+.scr[data-s=done].enter.in [data-a] {
+  transition: opacity .5s var(--out), transform .8s var(--out)
+}
+.app:not(.m) .scr[data-s=done].enter.in .again {
+  transition: opacity .5s var(--out) 460ms, transform .8s var(--spring) 460ms
+}
+.scr[data-s=done].enter.in .dn {
+  transition-delay: 160ms
+}
+.scr[data-s=done].enter.in .dn2 {
+  transition-delay: 240ms
+}
+.scr[data-s=done].enter.in :is(.lnk, .lbox, .dl) {
+  transition-delay: 320ms
+}
+.scr[data-s=done].enter.in .rlink {
+  transition-delay: 380ms
+}
+.scr[data-s=done].enter.in .again {
+  transition-delay: 460ms
+}
+.app.m .scr[data-s=done].enter.in .lnk {
+  transition-delay: 300ms
+}
+.app.m .scr[data-s=done].enter.in .rlink {
+  transition-delay: 340ms
+}
+.app.m .scr[data-s=done].enter.in :is(.lbox, .dl) {
+  transition-delay: 380ms
+}
+.app.m .scr[data-s=done].enter.in .again {
+  transition-delay: 440ms
+}
+.scr[data-s=pack].out :is(.pkTxt, .skip) {
+  opacity: 0;
+  transition: opacity .2s
+}
+/* next button */
+@keyframes rot {
+  to {
+    transform: rotate(360deg)
+  }
+}
 /* ── disc carousel ── */
 .it {
   position: absolute;
@@ -589,6 +639,44 @@ textarea::placeholder {
   font-size: 14px;
   color: var(--sec);
   margin-top: 2px
+}
+/* ── receipt ── */
+.rr {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 67px;
+  border-bottom: 1px solid var(--hair);
+  padding-right: 0
+}
+.rr:nth-of-type(5) {
+  border-bottom: 0
+}
+.rr small {
+  display: block;
+  font-size: 12px;
+  color: var(--sec);
+  margin-bottom: 2px
+}
+.rr span.v {
+  display: block;
+  font-size: 16px;
+  line-height: 22px;
+  letter-spacing: -.005em;
+  max-width: 340px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis
+}
+.rr button {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--card-ink);
+  transition: opacity .3s, transform .3s
+}
+.rr button:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px
 }
 /* ── done ── */
 .dn {
@@ -874,6 +962,10 @@ textarea::placeholder {
 .app.m.short .scr {
   --g: 16px
 }
+/* отступ от шапки до контента – вдвое меньше, освободившееся место отдано самому контенту */
+.app.m.short .rr {
+  padding: 12px 0 10px
+}
 /* фон под нижней панелью Safari (iOS рисует её поверх страницы) – без полосы смены цвета */
 .app.m {
   bottom: auto;
@@ -913,6 +1005,38 @@ textarea::placeholder {
 }
 .app.m #when>:nth-child(4) {
   grid-area: 2/2
+}
+/* PAY: receipt 358, rows 63 apart, label 11 / value 14 */
+.app.m .rr {
+  height: auto;
+  padding: 14px 0 13px;
+  align-items: flex-start;
+  border-bottom: 1px solid var(--hair)
+}
+.app.m .rr>div {
+  max-width: 242px;
+  min-width: 0
+}
+.app.m .rr small {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--sec);
+  margin-bottom: 1px;
+  line-height: 15px
+}
+.app.m .rr span.v {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 19px;
+  max-width: none;
+  white-space: normal
+}
+.app.m .rr button {
+  font-size: 12px;
+  font-weight: 600;
+  align-self: center;
+  padding-left: 12px;
+  flex: none
 }
 /* DONE: block centred between header and footer */
 .app.m .dn br {
@@ -1762,6 +1886,13 @@ body.demo #demo {
   :is(.fld, .ta):hover:not(:focus-within):not(.bad):not(.dis) {
     border-color: color-mix(in srgb, var(--ab-navon) 45%, transparent)
   }
+}
+#cfx {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  z-index: 45
 }
 /* ═════ 11 · О картах и 12 · Проверка баланса (16.11) ═════ */
 :root {

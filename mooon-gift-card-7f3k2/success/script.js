@@ -681,6 +681,147 @@ ${strip(p+'el',130,100.89,.606,-.796,7,'#fff',.22)}${strip(p+'er',390,100.89,-.6
         }
     }
   }
+  /* ── конфетти при входе на «Успех» (то же, что у получателя на «Woow»: cfSpawn, confettiBurst) ── */
+  const cfx = document.createElement('canvas');
+  cfx.id = 'cfx';
+  frame.appendChild(cfx);
+  let cfP = [],
+    cfRaf = 0;
+  const CFC = [
+    ['#E8397A', '#A8164F'],
+    ['#FF8FB5', '#D45F88'],
+    ['#6B52C9', '#3E2A86'],
+    ['#A592F0', '#6F5BC4'],
+    ['#F6EFE0', '#CBBB98'],
+    ['#FFD27A', '#D39A2E']
+  ];
+
+  function cfSpawn(x, y, R, k, pw, n) {
+    for (let i = 0; i < n; i++) {
+      const kind = Math.random() < .2 ? 'rib' : Math.random() < .3 ? 'disc' : 'rect',
+        z = .6 + Math.random() * .75;
+      const th = (-90 + (Math.random() * 2 - 1) * 75) * Math.PI / 180,
+        rr = R * (.35 + Math.random() * .55),
+        dir = th + (Math.random() * 2 - 1) * .35,
+        v = (560 + Math.random() * 980) * pw * k * (.7 + .3 * z);
+      cfP.push({
+        kind,
+        z,
+        k,
+        x: x + Math.cos(th) * rr,
+        y: y + Math.sin(th) * rr * .8,
+        vx: Math.cos(dir) * v,
+        vy: Math.sin(dir) * v,
+        rot: Math.random() * 6.283,
+        vrot: (Math.random() * 2 - 1) * 6,
+        flip: Math.random() * 6.283,
+        vflip: 4 + Math.random() * 9,
+        sw: Math.random() * 6.283,
+        vsw: 1.8 + Math.random() * 2.4,
+        amp: (14 + Math.random() * 26) * k,
+        w: (kind === 'rib' ? 7 : kind === 'disc' ? 10 + Math.random() * 5 : 10 + Math.random() * 6) * k * z,
+        h: (kind === 'rib' ? 48 + Math.random() * 40 : 15 + Math.random() * 9) * k * z,
+        term: (kind === 'rib' ? 90 : kind === 'disc' ? 175 : 125) * k * (.65 + .35 * z),
+        c: CFC[(Math.random() * CFC.length) | 0],
+        t: 0,
+        life: 3.8 + Math.random() * 1.8
+      })
+    }
+    cfP.sort((a, b) => a.z - b.z)
+  }
+
+  function confettiBurst(x, y, R) {
+    if (RM) return;
+    const s = parseFloat(frame.style.getPropertyValue('--s')) || 1,
+      dpr = Math.min(2, devicePixelRatio || 1),
+      k = M ? .8 : 1;
+    cfx.width = Math.round(W * s * dpr);
+    cfx.height = Math.round(H * s * dpr);
+    cfx.style.width = W + 'px';
+    cfx.style.height = H + 'px';
+    cfSpawn(x, y, R, k, 1, M ? 90 : 150);
+    setTimeout(() => cfSpawn(x, y, R, k, .62, M ? 40 : 70), 130);
+    if (cfRaf) return;
+    let last = performance.now();
+    const ctx = cfx.getContext('2d');
+    const f = t => {
+      const dt = Math.min(.034, Math.max(0, (t - last) / 1000));
+      last = t;
+      const keep = ['open', 'woow', 'msg', 'card', 'done'].includes(S.screen);
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.clearRect(0, 0, cfx.width, cfx.height);
+      ctx.setTransform(s * dpr, 0, 0, s * dpr, 0, 0);
+      const dr = Math.exp(-2.4 * dt);
+      cfP = cfP.filter(p => {
+        p.t += dt;
+        if (!keep || p.t > p.life || p.y > H + 90) return false;
+        p.vx *= dr;
+        p.vy = p.vy * dr + 1150 * p.k * dt;
+        if (p.vy > p.term) p.vy = p.term + (p.vy - p.term) * Math.exp(-5 * dt);
+        const fall = Math.max(0, Math.min(1, p.vy / p.term));
+        p.sw += p.vsw * dt;
+        p.x += p.vx * dt + Math.cos(p.sw) * p.amp * p.vsw * dt * fall;
+        p.y += p.vy * dt;
+        p.rot += p.vrot * dt * (.35 + .65 * fall) + Math.cos(p.sw) * .7 * dt * fall;
+        p.flip += p.vflip * dt;
+        const al = Math.min(1, p.t / .05) * Math.min(1, (p.life - p.t) / .9);
+        ctx.globalAlpha = al;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        if (p.kind === 'rib') {
+          const n = 14,
+            L = p.h,
+            A = p.w * 1.15;
+          ctx.lineWidth = p.w * .62;
+          ctx.lineCap = 'round';
+          let px = Math.sin(p.flip) * A,
+            py = -L / 2;
+          for (let j = 1; j <= n; j++) {
+            const ph = j * .5 + p.flip,
+              nx = Math.sin(ph) * A,
+              ny = -L / 2 + j * L / n;
+            ctx.strokeStyle = Math.cos(ph) > 0 ? p.c[0] : p.c[1];
+            ctx.beginPath();
+            ctx.moveTo(px, py);
+            ctx.lineTo(nx, ny);
+            ctx.stroke();
+            px = nx;
+            py = ny
+          }
+        } else {
+          const cf = Math.cos(p.flip),
+            g = Math.abs(cf);
+          ctx.fillStyle = cf > 0 ? p.c[0] : p.c[1];
+          ctx.beginPath();
+          if (p.kind === 'disc') {
+            ctx.scale(Math.max(.08, g), 1);
+            ctx.arc(0, 0, p.w / 2, 0, 6.283)
+          } else {
+            ctx.scale(1, Math.max(.06, g));
+            if (ctx.roundRect) ctx.roundRect(-p.w / 2, -p.h / 2, p.w, p.h, 1.6 * p.k);
+            else ctx.rect(-p.w / 2, -p.h / 2, p.w, p.h)
+          }
+          ctx.fill();
+          if (g > .8) {
+            ctx.globalAlpha = al * (g - .8) / .2 * .55;
+            ctx.fillStyle = '#fff';
+            ctx.fill()
+          }
+        }
+        ctx.restore();
+        return true
+      });
+      ctx.globalAlpha = 1;
+      if (cfP.length) cfRaf = requestAnimationFrame(f);
+      else {
+        cfRaf = 0;
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.clearRect(0, 0, cfx.width, cfx.height)
+      }
+    };
+    cfRaf = requestAnimationFrame(f)
+  }
   /* ── модалка: окно «Отправить сейчас?» перед отправкой отложенного подарка ── */
   const ov2 = $('#ov2');
 
@@ -794,7 +935,21 @@ ${strip(p+'el',130,100.89,.606,-.796,7,'#fff',.22)}${strip(p+'er',390,100.89,-.6
       b.classList.remove('done');
       $('#dlT').textContent = 'Скачать карту'
     }, 2200)
-  };
+  }; /* 01.12: вход «Успеха» – каскад (.enter) и конфетти от диска через 120 мс */
+  let doneT = 0;
+
+  function doneIn(b) {
+    const k = statusKey();
+    renderDone(k === 'a' && S.fresh && !DEMO.force ? 'g' : k);
+    b.classList.add('enter');
+    clearTimeout(doneT);
+    doneT = setTimeout(() => b.classList.remove('enter'), 1600);
+    if (!RM) setTimeout(() => {
+      if (S.screen !== 'done') return;
+      const t = target('done');
+      confettiBurst(t.cx, t.cy, t.d / 2)
+    }, 120)
+  }
   /* «Как выглядит подарок»: отправитель видит путь получателя без номера карты и кнопок (кроме покупки себе) */
   $('#toRcpt').onclick = () => {
     location.href = S.pdf ? '../gift/' : '../gift/?view=sender'
@@ -816,6 +971,7 @@ ${strip(p+'el',130,100.89,.606,-.796,7,'#fff',.22)}${strip(p+'er',390,100.89,-.6
       }, 300)
     }
     b.classList.remove('out');
+    if (to === 'done') doneIn(b);
     b.classList.add('act');
     let k = 0;
     $$('[data-a]', b).forEach(el => el.style.setProperty('--i', k++));

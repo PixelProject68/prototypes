@@ -1025,6 +1025,52 @@ input, textarea {
 .cons2 {
   top: 518px
 }
+/* 01.12: «себе» – ошибка согласия как в чеке 04г («· ошибка согласия» 3251:2816): рамка, текст под карточкой, вторая карточка ниже на 28 */
+.cons.err {
+  border-color: var(--danger)
+}
+.cons.err .cb {
+  border-color: var(--danger)
+}
+.rerr {
+  position: absolute;
+  left: 692px;
+  top: 514px;
+  width: 490px;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--danger);
+  pointer-events: none
+}
+#more .rerr {
+  transition: opacity .3s, transform .4s var(--out)
+}
+#more .rerr:not(.on) {
+  opacity: 0;
+  transform: translateY(-4px)
+}
+#more .cons {
+  transition: background .3s, border-color .3s, top .45s var(--spring)
+}
+.app:not(.m) .scr.rcerr #cons2 {
+  top: 546px
+}
+.app.m .rerr {
+  position: relative;
+  left: auto;
+  top: auto;
+  width: auto;
+  max-height: 0;
+  overflow: hidden
+}
+.app.m #more .rerr {
+  transform: none;
+  transition: max-height .4s var(--spring), opacity .3s, margin .4s var(--spring)
+}
+.app.m #more .rerr.on {
+  max-height: 20px;
+  margin-top: 8px
+}
 /* «себе» (PDF на почту): телефон, «от кого» и «Сюрприз» не нужны – прячем, тумблер встаёт на их место (17.11) */
 .scr.swapping .nself, .scr.swapping .pdf, .scr.swapping #more>* {
   transition: none !important
@@ -1572,6 +1618,10 @@ input, textarea {
     opacity: 1;
     transform: none
   }
+}
+/* ── итог: ошибка оплаты ── */
+.next.err {
+  background: var(--violet)
 }
 /* ── путь получателя ── */
 .mbadge {

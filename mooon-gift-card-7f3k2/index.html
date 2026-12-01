@@ -137,7 +137,7 @@ input,textarea{font:inherit;color:inherit;border:0;outline:0;background:none}
 .scr.act.in{pointer-events:auto}
 [data-a]{opacity:0;transform:translateY(14px);transition:opacity .55s var(--out),transform .7s var(--out);transition-delay:calc(var(--i,0)*60ms)}
 .scr.in [data-a]{opacity:1;transform:none}
-.scr.out [data-a]{opacity:0;transform:translateY(-6px);transition-duration:.22s;transition-delay:0s}
+.scr.out [data-a]{opacity:0;transform:translateY(-6px);transition-duration:.22s;transition-delay:0s} /* 01.12: вход «Успеха» – каскад после конфетти; только пока на экране класс .enter (1,6 с) */.scr[data-s=done].enter:not(.in) [data-a]{transform:translateY(20px)}.app:not(.m) .scr[data-s=done].enter:not(.in) .again{transform:scale(.8)}.scr[data-s=done].enter.in [data-a]{transition:opacity .5s var(--out),transform .8s var(--out)}.app:not(.m) .scr[data-s=done].enter.in .again{transition:opacity .5s var(--out) 460ms,transform .8s var(--spring) 460ms}.scr[data-s=done].enter.in .dn{transition-delay:160ms}.scr[data-s=done].enter.in .dn2{transition-delay:240ms}.scr[data-s=done].enter.in :is(.lnk,.lbox,.dl){transition-delay:320ms}.scr[data-s=done].enter.in .rlink{transition-delay:380ms}.scr[data-s=done].enter.in .again{transition-delay:460ms}.app.m .scr[data-s=done].enter.in .lnk{transition-delay:300ms}.app.m .scr[data-s=done].enter.in .rlink{transition-delay:340ms}.app.m .scr[data-s=done].enter.in :is(.lbox,.dl){transition-delay:380ms}.app.m .scr[data-s=done].enter.in .again{transition-delay:440ms}.scr[data-s=pack].out :is(.pkTxt,.skip){opacity:0;transition:opacity .2s}
 .ttl{position:absolute;font-size:40px;line-height:52px;letter-spacing:-.025em;font-weight:400;white-space:nowrap}
 .ttl.c{left:0;right:0;text-align:center;top:109px}
 .ttl.r{left:692px;top:169px}
@@ -245,7 +245,7 @@ input,textarea{font:inherit;color:inherit;border:0;outline:0;background:none}
 .cons{position:absolute;left:692px;top:434px;width:490px;height:72px;border-radius:16px;background:var(--field);border:1px solid var(--field-line);display:flex;align-items:center;gap:16px;padding:0 19px;cursor:pointer;text-align:left;transition:background .3s}
 .cons b{display:block;font-size:16px;line-height:18px;font-weight:600;letter-spacing:-.01em}
 .cons u{display:block;font-size:14px;color:var(--sec);margin-top:3px;text-underline-offset:2px}
-.cons2{top:518px}
+.cons2{top:518px} /* 01.12: «себе» – ошибка согласия как в чеке 04г («· ошибка согласия» 3251:2816): рамка, текст под карточкой, вторая карточка ниже на 28 */.cons.err{border-color:var(--danger)}.cons.err .cb{border-color:var(--danger)}.rerr{position:absolute;left:692px;top:514px;width:490px;font-size:14px;line-height:20px;color:var(--danger);pointer-events:none}#more .rerr{transition:opacity .3s,transform .4s var(--out)}#more .rerr:not(.on){opacity:0;transform:translateY(-4px)}#more .cons{transition:background .3s,border-color .3s,top .45s var(--spring)}.app:not(.m) .scr.rcerr #cons2{top:546px}.app.m .rerr{position:relative;left:auto;top:auto;width:auto;max-height:0;overflow:hidden}.app.m #more .rerr{transform:none;transition:max-height .4s var(--spring),opacity .3s,margin .4s var(--spring)}.app.m #more .rerr.on{max-height:20px;margin-top:8px}
 /* «себе» (PDF на почту): телефон, «от кого» и «Сюрприз» не нужны – прячем, тумблер встаёт на их место (17.11) */
 .scr.swapping .nself,.scr.swapping .pdf,.scr.swapping #more>*{transition:none!important}
 .scr[data-s="recipient"].self .pdf{top:242px}
@@ -1307,7 +1307,7 @@ body.demo #demo{display:block}
       <div class="more" id="more">
         <div class="lab" style="left:692px;top:340px">ваш email</div>
         <div class="fld" style="left:692px;top:366px;width:490px" id="fMail"><input id="email" type="email" placeholder="you@mail.by" autocomplete="off"></div>
-        <button class="cons" id="cons" role="checkbox" aria-checked="false"><span class="cb"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6.5l2.6 2.6L10 3"/></svg></span><span><b>Согласен(а) на обработку персональных данных</b><u>Политика конфиденциальности mooon</u></span></button>
+        <button class="cons" id="cons" role="checkbox" aria-checked="false"><span class="cb"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6.5l2.6 2.6L10 3"/></svg></span><span><b>Согласен(а) на обработку персональных данных</b><u>Политика конфиденциальности mooon</u></span></button><div class="rerr" id="rErr" role="alert">Необходимо дать согласие</div>
         <button class="cons cons2" id="cons2" role="checkbox" aria-checked="false"><span class="cb"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6.5l2.6 2.6L10 3"/></svg></span><span><b>Согласен(а) на получение рекламно-информационных материалов</b></span></button>
       </div>
     </section>
@@ -1921,13 +1921,13 @@ function syncRecipient(){
   $('#sur').classList.toggle('on',S.surprise);$('#sur').setAttribute('aria-checked',S.surprise);$('.scr[data-s="recipient"]').classList.toggle('surp',S.surprise);
   const fr=$('#from');fr.disabled=S.surprise;fr.placeholder=S.surprise?'подпись скрыта':'ваше имя';$('#fFrom').classList.toggle('dis',S.surprise);
   $('#pdf').classList.toggle('on',S.pdf);$('#pdf').setAttribute('aria-checked',S.pdf);
-  $('#more').classList.toggle('on',S.pdf);$('.scr[data-s="recipient"]').classList.toggle('self',S.pdf);$$('.nself input,button.nself').forEach(x=>x.tabIndex=S.pdf?-1:0);$('#cons').classList.toggle('on',S.consent);$('#cons').setAttribute('aria-checked',S.consent);$('#cons2').classList.toggle('on',S.ads);$('#cons2').setAttribute('aria-checked',S.ads);
+  $('#more').classList.toggle('on',S.pdf);$('.scr[data-s="recipient"]').classList.toggle('self',S.pdf);$$('.nself input,button.nself').forEach(x=>x.tabIndex=S.pdf?-1:0);$('#cons').classList.toggle('on',S.consent);$('#cons').setAttribute('aria-checked',S.consent);$('#cons2').classList.toggle('on',S.ads);$('#cons2').setAttribute('aria-checked',S.ads);if(S.consent||!S.pdf)recErr(false);
   $$('#more input,#more button').forEach(x=>x.tabIndex=S.pdf?0:-1)}
-const recOk=()=>S.pdf?(mailOk(S.email)&&S.consent):(phoneOk()&&(S.surprise||S.from.trim().length>0));
+/* 01.12: тряска карточки согласия – затухающая, по горизонтали, 380 мс; при reduced motion – только красная ошибка */function consShake(el){if(!el||!el.animate||matchMedia('(prefers-reduced-motion: reduce)').matches)return;el.animate([{transform:'translateX(0)'},{transform:'translateX(-8px)',offset:.14},{transform:'translateX(7px)',offset:.32},{transform:'translateX(-5px)',offset:.5},{transform:'translateX(3px)',offset:.68},{transform:'translateX(-1px)',offset:.85},{transform:'translateX(0)'}],{duration:380,easing:'ease-out'})}function recErr(on){$('.scr[data-s="recipient"]').classList.toggle('rcerr',on);$('#cons').classList.toggle('err',on);$('#rErr').classList.toggle('on',on)}const recOk=()=>S.pdf?(mailOk(S.email)&&S.consent):(phoneOk()&&(S.surprise||S.from.trim().length>0));
 function recHint(){ // show what is wrong after a failed attempt
   if(!S.pdf&&!phoneOk())$('#fPhone').classList.add('bad');
   if(S.pdf&&!mailOk(S.email))$('#fMail').classList.add('bad');
-  if(!S.pdf&&!S.surprise&&!S.from.trim())$('#fFrom').classList.add('bad')}
+  if(!S.pdf&&!S.surprise&&!S.from.trim())$('#fFrom').classList.add('bad');if(S.pdf&&!S.consent){recErr(true);consShake($('#cons'))}}
 $('#from').addEventListener('input',()=>$('#fFrom').classList.remove('bad'));
 
 /* ── time ── */
@@ -2018,7 +2018,7 @@ function go(to){
   const from=S.screen;if(from===to)return;
   const a=$(`.scr[data-s="${from}"]`),b=$(`.scr[data-s="${to}"]`);
   if(a){a.classList.remove('in');a.classList.add('out');setTimeout(()=>{if(!a.classList.contains('in')){a.classList.remove('act','out')}},300)}
-  b.classList.remove('out');b.classList.add('act');let k=0;$$('[data-a]',b).forEach(el=>el.style.setProperty('--i',k++));void b.offsetWidth;b.classList.add('in');
+  b.classList.remove('out');if(to==='done')doneIn(b);b.classList.add('act');let k=0;$$('[data-a]',b).forEach(el=>el.style.setProperty('--i',k++));void b.offsetWidth;b.classList.add('in');
   S.screen=to;app.dataset.s=to;
   if(to==='home'){S.returnTo=null;closeM()}
   if(to==='design'){dots();occ()}
@@ -2067,7 +2067,7 @@ $('#cCons2').onclick=()=>{S.rc.ads=!S.rc.ads;syncChek()};
 function chekErr(on){$('.scr[data-s="chek"]').classList.toggle('cerr',on);$('#cCons').classList.toggle('err',on);setTimeout(cPlaceNext,420)}
 /* моб: «К оплате» в потоке под карточками (Figma: низ второй карточки + 30) */
 function cPlaceNext(){if(!(M&&S.screen==='chek'))return;const f=$('#cCons2'),fr=frame.getBoundingClientRect(),s=fr.width/W,ty=new DOMMatrix(getComputedStyle(f).transform).m42||0,b=(f.getBoundingClientRect().bottom-fr.top)/s-ty;next.style.top=Math.min(b+30,H-72)+'px';next.style.bottom='auto'}
-function chekHint(){const ok=S.rc.kind==='email'?mailOk(S.rc.email.trim()):phoneOkS(S.rc.phone);if(!ok)$('#cFld').classList.add('bad');if(!S.rc.consent){chekErr(true);const c=$('#cCons');c.animate([{transform:'translateX(0)'},{transform:'translateX(-6px)'},{transform:'translateX(5px)'},{transform:'none'}],{duration:380})}}
+function chekHint(){const ok=S.rc.kind==='email'?mailOk(S.rc.email.trim()):phoneOkS(S.rc.phone);if(!ok)$('#cFld').classList.add('bad');if(!S.rc.consent){chekErr(true);consShake($('#cCons'))}}
 
 /* ── звук и вибро: только по действию пользователя ── */
 let AC=null;
@@ -2231,7 +2231,7 @@ $('#cpL').onclick=()=>{try{navigator.clipboard&&navigator.clipboard.writeText(LI
   const b=$('#cpL');b.classList.add('ok');b.innerHTML='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 10.5l3.8 3.8L16 6.5"/></svg>';sfx('ok');
   setTimeout(()=>{b.classList.remove('ok');b.innerHTML=ICON_COPY},1800)};
 const ICON_COPY='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="5.5" width="8" height="8" rx="1.8"/><path d="M10.5 3.8V3.5a1.5 1.5 0 0 0-1.5-1.5H3.8A1.8 1.8 0 0 0 2 3.8V9a1.5 1.5 0 0 0 1.5 1.5H4"/></svg>';
-$('#again').onclick=()=>start();$('#dl').onclick=()=>{const b=$('#dl');b.classList.add('done');$('#dlT').textContent='Скачано';setTimeout(()=>{b.classList.remove('done');$('#dlT').textContent='Скачать карту'},2200)};
+$('#again').onclick=()=>start();$('#dl').onclick=()=>{const b=$('#dl');b.classList.add('done');$('#dlT').textContent='Скачано';setTimeout(()=>{b.classList.remove('done');$('#dlT').textContent='Скачать карту'},2200)};/* 01.12: вход «Успеха» – каскад (.enter) и конфетти от диска через 120 мс */let doneT=0;function doneIn(b){const k=statusKey();renderDone(k==='a'&&S.fresh&&!DEMO.force?'g':k);b.classList.add('enter');clearTimeout(doneT);doneT=setTimeout(()=>b.classList.remove('enter'),1600);if(!RM)setTimeout(()=>{if(S.screen!=='done')return;const t=target(S.design,'done');confettiBurst(t.cx,t.cy,t.d/2)},120)}
 
 /* ── оплата ── */
 async function pay(){
@@ -2270,7 +2270,7 @@ function confettiBurst(x,y,R){
   cfx.width=Math.round(W*s*dpr);cfx.height=Math.round(H*s*dpr);cfx.style.width=W+'px';cfx.style.height=H+'px';
   cfSpawn(x,y,R,k,1,M?90:150);setTimeout(()=>cfSpawn(x,y,R,k,.62,M?40:70),130);
   if(cfRaf)return;let last=performance.now();const ctx=cfx.getContext('2d');
-  const f=t=>{const dt=Math.min(.034,Math.max(0,(t-last)/1000));last=t;const keep=['open','woow','msg','card'].includes(S.screen);
+  const f=t=>{const dt=Math.min(.034,Math.max(0,(t-last)/1000));last=t;const keep=['open','woow','msg','card','done'].includes(S.screen);
     ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cfx.width,cfx.height);ctx.setTransform(s*dpr,0,0,s*dpr,0,0);
     const dr=Math.exp(-2.4*dt);
     cfP=cfP.filter(p=>{p.t+=dt;if(!keep||p.t>p.life||p.y>H+90)return false;
@@ -2592,7 +2592,7 @@ const pRcOk=()=>{const r=S.p.rc;return r.name.trim().length>0&&phoneOkS(r.phone)
 function pSyncRc(){const r=S.p.rc;[['#prC1','c1'],['#prC2','c2']].forEach(([s,k])=>{const b=$(s);b.classList.toggle('on',r[k]);b.setAttribute('aria-checked',String(r[k]))});
   if(r.c1){$('#prC1').classList.remove('err');$('#prErr').classList.remove('on')}pPlaceNext()}
 function pRcHint(){const r=S.p.rc;if(!r.name.trim())$('#prN').classList.add('bad');if(!phoneOkS(r.phone))$('#prP').classList.add('bad');if(!mailOk(r.email.trim()))$('#prE').classList.add('bad');
-  if(!r.c1){$('#prC1').classList.add('err');$('#prErr').classList.add('on');$('#prC1').animate([{transform:'translateX(0)'},{transform:'translateX(-6px)'},{transform:'translateX(5px)'},{transform:'none'}],{duration:380})}
+  if(!r.c1){$('#prC1').classList.add('err');$('#prErr').classList.add('on');consShake($('#prC1'))}
   setTimeout(pPlaceNext,420)}  /* «Уточнить наличие»: поповер (десктоп) или шторка (мобилка) с номером контакт-центра */ function pAskSet(on){const p=$('#pPop');p.classList.toggle('on',on);$('#pScr').classList.toggle('on',on);p.setAttribute('aria-hidden',String(!on));$('#pAsk').setAttribute('aria-expanded',String(on))}
 function pOnGo(to,from){if(!PL)return;
   pAskSet(false);if(to==='pdesign')pDots();
