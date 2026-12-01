@@ -1016,8 +1016,8 @@ body.demo #demo{display:block}
 .bdisc.new .ph{opacity:0;transform:scale(1.04)}
 .bdisc.pop{animation:bpop .6s var(--spring)}
 @keyframes bpop{0%{transform:scale(1)}40%{transform:scale(1.035)}100%{transform:scale(1)}}
-.scr[data-s="bal"] .ttl.r{top:172px;line-height:44px}
-.scr[data-s="bal"] .desc{top:236px;font-size:16px;line-height:24px}
+.scr[data-s="bal"] .ttl.r{top:340px;line-height:44px}
+.scr[data-s="bal"] .desc{top:404px;font-size:16px;line-height:24px}
 /* веер карт (Figma 3294:2764): ввод, ошибка, «не найдена»; на результате – один диск */
 .bfan{position:absolute;left:90px;top:180px;width:540px;height:470px;pointer-events:none}
 .bfan i{position:absolute;width:300px;height:300px;border-radius:50%;overflow:hidden;border:1px solid rgba(255,255,255,.55);
@@ -1028,11 +1028,11 @@ body.demo #demo{display:block}
 .scr[data-s="bal"] .bdisc{opacity:0;transform:scale(.96);transition:opacity .45s var(--ease),transform .9s var(--spring)}
 .scr[data-s="bal"].ok .bdisc{opacity:1;transform:none}
 .scr[data-s="bal"] .fld.bad{border-width:1.5px}
-.scr[data-s="bal"] .fld{left:692px;top:280px;width:490px;border-radius:14px}
+.scr[data-s="bal"] .fld{left:692px;top:448px;width:490px;border-radius:14px}
 .scr[data-s="bal"] .fld input{font-variant-numeric:tabular-nums}
-.berr{position:absolute;left:692px;top:332px;font-size:12px;line-height:16px;color:var(--danger);opacity:0;transform:translateY(-4px);transition:opacity .3s,transform .4s var(--out)}
+.berr{position:absolute;left:692px;top:500px;font-size:12px;line-height:16px;color:var(--danger);opacity:0;transform:translateY(-4px);transition:opacity .3s,transform .4s var(--out)}
 .scr[data-s="bal"].bad .berr{opacity:1;transform:none}
-.bres{position:absolute;left:692px;top:344px;width:490px;border-radius:18px;background:var(--field);border:1px solid var(--field-line);padding:19px;opacity:0;transform:translateY(10px) scale(.98);transform-origin:50% 0;transition:opacity .35s var(--out),transform .6s var(--spring);pointer-events:none}
+.bres{position:absolute;left:692px;top:512px;width:490px;border-radius:18px;background:var(--field);border:1px solid var(--field-line);padding:19px;opacity:0;transform:translateY(10px) scale(.98);transform-origin:50% 0;transition:opacity .35s var(--out),transform .6s var(--spring);pointer-events:none}
 .scr[data-s="bal"].ok .bres{opacity:1;transform:none}
 .bres b{display:block;font-size:16px;line-height:22px;font-weight:500;font-variant-numeric:tabular-nums}
 .bres p{margin-top:6px;font-size:14px;line-height:20px;color:color-mix(in srgb,var(--ink) 72%,transparent)}
@@ -1100,20 +1100,20 @@ body.demo #demo{display:block}
 
 /* мобилка: проверка баланса */
 .app.m .scr[data-s="bal"]{display:flex;flex-direction:column;padding:116px 16px 24px;overflow-y:auto;scrollbar-width:none}
-.app.m .bdisc{position:relative;left:auto;top:auto;width:170px;height:170px;margin:0 auto 20px;flex:none}
-.app.m .scr[data-s="bal"] .ttl.r{margin-bottom:14px;line-height:30px;letter-spacing:-.02em}
-.app.m .bfan{position:relative;left:auto;top:auto;width:250px;height:170px;margin:0 auto 20px;flex:none}
+.app.m .bdisc{position:relative;left:auto;top:auto;width:170px;height:170px;margin:0 auto 38px;flex:none}
+.app.m .scr[data-s="bal"] .ttl.r{margin-bottom:12px;text-align:center;line-height:30px;letter-spacing:-.02em}
+.app.m .bfan{position:relative;left:auto;top:auto;width:250px;height:170px;margin:0 auto 38px;flex:none}
 .app.m .bfan i{width:140px;height:140px}
 .app.m .bfan .l{left:0;top:18px}.app.m .bfan .r{left:110px;top:18px}.app.m .bfan .c{left:55px;top:12px}
 .app.m .scr[data-s="bal"]:not(.ok) .bdisc{display:none}.app.m .scr[data-s="bal"].ok .bfan{display:none}
-.app.m .scr[data-s="bal"] .desc{position:relative;left:auto;top:auto;width:auto;margin:0 0 14px;font-size:14px;line-height:20px}
+.app.m .scr[data-s="bal"] .desc{position:relative;left:auto;top:auto;width:auto;margin:0 0 24px;font-size:14px;line-height:20px;text-align:center}
 .app.m .scr[data-s="bal"] .fld{left:auto;top:auto;width:auto;flex:none}
 .app.m .berr{position:relative;left:auto;top:auto;height:0;margin-top:0;transition:opacity .3s,transform .4s var(--out),height .4s var(--spring),margin .4s var(--spring)}
 .app.m .scr[data-s="bal"].bad .berr{height:16px;margin-top:8px}
-.app.m .bres{position:relative;left:auto;top:auto;width:auto;display:none;margin-top:14px}
+.app.m .bres{position:relative;left:auto;top:auto;width:auto;display:none;margin-top:16px}
 .app.m .scr[data-s="bal"].ok .bres{display:block;animation:swIn .5s var(--out)}
 .app.m .bres p{font-size:14px}
-.app.m .bgo{position:relative;left:auto;top:auto;width:auto;height:52px;border-radius:26px;margin:30px 12px 0;flex:none}
+.app.m .bgo{position:relative;left:auto;top:auto;width:auto;height:52px;border-radius:26px;margin:32px 12px 0;flex:none}.app.m .scr[data-s="bal"] .bacard{margin-bottom:38px}
 .app.m .bgo:hover{transform:none}
 .app.m .bgo.off{background:rgba(255,255,255,.32);border-color:rgba(13,13,14,.16)}
 :root[data-theme="dark"] .app.m .bgo.off{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16)}
