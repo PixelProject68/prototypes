@@ -339,6 +339,10 @@ input, textarea {
 }
 .logo svg {
   display: block;
+  width: 149px;
+  height: 28px
+}
+.app.m .logo svg {
   width: 117px;
   height: 22px
 }
@@ -357,7 +361,7 @@ input, textarea {
 }
 .app:not([data-s="home"]) .logo {
   left: 90px;
-  top: 47px
+  top: 44px
 }
 /* home header */
 .theme {
@@ -914,13 +918,14 @@ textarea::placeholder {
   background: var(--chip);
   -webkit-backdrop-filter: blur(20px);
   backdrop-filter: blur(20px);
-  left: 102px;
-  top: 102px;
-  min-width: 95px;
-  height: 40px;
-  font-size: 18px;
+  left: 126px;
+  top: 110px;
+  min-width: 116px;
+  height: 48px;
+  padding: 0 14px;
+  font-size: 22px;
   font-weight: 600;
-  border-radius: 12px
+  border-radius: 14px
 }
 /* FORM SCREENS – spacing straight from Figma (label 24 + 4 + field 44, blocks 12 apart) */
 .app.m .scr::-webkit-scrollbar {
@@ -928,12 +933,16 @@ textarea::placeholder {
 }
 /* короткий экран (<720 по высоте артборда): всё важное – над кнопкой без скролла */
 .app.m.short .badge {
-  left: 84px;
-  top: 97px;
-  min-width: 84px;
-  height: 34px;
-  font-size: 16px;
-  border-radius: 11px
+  left: 102px;
+  top: 102px;
+  min-width: 95px;
+  height: 40px;
+  padding: 0 11px;
+  font-size: 18px;
+  border-radius: 12px
+}
+.app.m.short .scr:is([data-s="recipient"], [data-s="time"], [data-s="wish"]) {
+  padding-bottom: 92px
 }
 .app.m.short .scr {
   --g: 16px

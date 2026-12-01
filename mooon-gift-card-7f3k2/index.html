@@ -80,12 +80,12 @@ input,textarea{font:inherit;color:inherit;border:0;outline:0;background:none}
 /* ── stage: 1440×900 artboard scaled to fit ── */
 .frame{position:absolute;left:50%;top:50%;width:1440px;height:900px;transform-origin:50% 50%;transform:translate(-50%,-50%) scale(var(--s,1))}
 .logo{position:absolute;display:block;color:var(--ink);transition:transform .6s var(--spring),left .6s var(--ease),top .6s var(--ease)}
-.logo svg{display:block;width:117px;height:22px}
+.logo svg{display:block;width:149px;height:28px}.app.m .logo svg{width:117px;height:22px}
 .logo:hover{transform:scale(1.03)}
 .hdr{position:absolute;inset:0 0 auto 0;height:116px;pointer-events:none;z-index:20}
 .hdr>*{pointer-events:auto}
 .app[data-s="home"] .logo{left:80px;top:28px}
-.app:not([data-s="home"]) .logo{left:90px;top:47px}
+.app:not([data-s="home"]) .logo{left:90px;top:44px}
 
 /* home header */
 .nav{position:absolute;left:737px;top:28px;height:26px;display:flex;gap:26px;font-size:18px;transition:opacity .4s}
@@ -137,7 +137,7 @@ input,textarea{font:inherit;color:inherit;border:0;outline:0;background:none}
 .scr.act.in{pointer-events:auto}
 [data-a]{opacity:0;transform:translateY(14px);transition:opacity .55s var(--out),transform .7s var(--out);transition-delay:calc(var(--i,0)*60ms)}
 .scr.in [data-a]{opacity:1;transform:none}
-.scr.out [data-a]{opacity:0;transform:translateY(-6px);transition-duration:.22s;transition-delay:0s} /* 01.12: вход «Успеха» – каскад после конфетти; только пока на экране класс .enter (1,6 с) */.scr[data-s=done].enter:not(.in) [data-a]{transform:translateY(20px)}.app:not(.m) .scr[data-s=done].enter:not(.in) .again{transform:scale(.8)}.scr[data-s=done].enter.in [data-a]{transition:opacity .5s var(--out),transform .8s var(--out)}.app:not(.m) .scr[data-s=done].enter.in .again{transition:opacity .5s var(--out) 460ms,transform .8s var(--spring) 460ms}.scr[data-s=done].enter.in .dn{transition-delay:160ms}.scr[data-s=done].enter.in .dn2{transition-delay:240ms}.scr[data-s=done].enter.in :is(.lnk,.lbox,.dl){transition-delay:320ms}.scr[data-s=done].enter.in .rlink{transition-delay:380ms}.scr[data-s=done].enter.in .again{transition-delay:460ms}.app.m .scr[data-s=done].enter.in .lnk{transition-delay:300ms}.app.m .scr[data-s=done].enter.in .rlink{transition-delay:340ms}.app.m .scr[data-s=done].enter.in :is(.lbox,.dl){transition-delay:380ms}.app.m .scr[data-s=done].enter.in .again{transition-delay:440ms}.scr[data-s=pack].out :is(.pkTxt,.skip){opacity:0;transition:opacity .2s}
+.scr.out [data-a]{opacity:0;transform:translateY(-6px);transition-duration:.22s;transition-delay:0s} /* 01.12: вход «Успеха» – каскад после конфетти; только пока на экране класс .enter (1,6 с) */.scr[data-s=done].enter:not(.in) [data-a]{transform:translateY(20px)}.app:not(.m) .scr[data-s=done].enter:not(.in) .again{transform:scale(.8)}.scr[data-s=done].enter.in [data-a]{transition:opacity .5s var(--out),transform .8s var(--out)}.app:not(.m) .scr[data-s=done].enter.in .again{transition:opacity .5s var(--out) 460ms,transform .8s var(--spring) 460ms}.scr[data-s=done].enter.in .dn{transition-delay:160ms}.scr[data-s=done].enter.in .dn2{transition-delay:240ms}.scr[data-s=done].enter.in :is(.lnk,.lbox,.dl){transition-delay:320ms}.scr[data-s=done].enter.in .again{transition-delay:460ms}.app.m .scr[data-s=done].enter.in .lnk{transition-delay:300ms}.app.m .scr[data-s=done].enter.in :is(.lbox,.dl){transition-delay:380ms}.app.m .scr[data-s=done].enter.in .again{transition-delay:440ms}.scr[data-s=pack].out :is(.pkTxt,.skip){opacity:0;transition:opacity .2s}
 .ttl{position:absolute;font-size:40px;line-height:52px;letter-spacing:-.025em;font-weight:400;white-space:nowrap}
 .ttl.c{left:0;right:0;text-align:center;top:109px}
 .ttl.r{left:692px;top:169px}
@@ -491,23 +491,23 @@ input,textarea{font:inherit;color:inherit;border:0;outline:0;background:none}
 .app.m .dv.on{font-size:22px;font-weight:500;color:var(--ink)}
 .app.m .dhit{display:block;position:absolute;left:0;right:0;height:120px;touch-action:none;z-index:5}
 /* badge: 95×40 pill at 102/116 */
-.app.m .badge{background:var(--chip);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);left:102px;top:102px;min-width:95px;height:40px;font-size:18px;font-weight:600;border-radius:12px}
+.app.m .badge{background:var(--chip);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);left:126px;top:110px;min-width:116px;height:48px;padding:0 14px;font-size:22px;font-weight:600;border-radius:14px}
 /* FORM SCREENS – spacing straight from Figma (label 24 + 4 + field 44, blocks 12 apart) */
 .app.m .scr[data-s="recipient"],.app.m .scr[data-s="time"],.app.m .scr[data-s="wish"],.app.m .scr[data-s="pay"]{overflow-y:auto;overflow-x:hidden;padding:0 16px 24px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;scrollbar-width:none}
 .app.m .scr::-webkit-scrollbar{display:none}
 /* 05.11: отступ от шапки до контента меньше на всех мобильных шагах (−18…−36) */
-.app.m .scr[data-s="recipient"]{inset:172px 0 0 0}
-.app.m .scr[data-s="recipient"]:has(.more.on){top:166px}
-.app.m .scr[data-s="time"]{inset:172px 0 0 0}
-.app.m .scr[data-s="wish"]{inset:172px 0 0 0}
+.app.m .scr[data-s="recipient"]{inset:196px 0 0 0}
+.app.m .scr[data-s="recipient"]:has(.more.on){top:190px}
+.app.m .scr[data-s="time"]{inset:196px 0 0 0}
+.app.m .scr[data-s="wish"]{inset:196px 0 0 0}
 .app.m .scr[data-s="pay"]{inset:82px 0 0 0}
 /* короткий экран (<720 по высоте артборда): всё важное – над кнопкой без скролла */
-.app.m.short .badge{left:84px;top:97px;min-width:84px;height:34px;font-size:16px;border-radius:11px}
+.app.m.short .badge{left:102px;top:102px;min-width:95px;height:40px;padding:0 11px;font-size:18px;border-radius:12px}.app.m.short .scr[data-s="recipient"] .cons{height:72px;margin-top:8px}.app.m.short .scr:is([data-s="recipient"],[data-s="time"],[data-s="wish"]){padding-bottom:92px}
 .app.m.short .scr{--g:16px}
 /* отступ от шапки до контента – вдвое меньше, освободившееся место отдано самому контенту */
-.app.m.short .scr[data-s="recipient"],.app.m.short .scr[data-s="time"]{inset:154px 0 0 0}
-.app.m.short .scr[data-s="recipient"]:has(.more.on){top:150px}
-.app.m.short .scr[data-s="wish"]{inset:154px 0 0 0}
+.app.m.short .scr[data-s="recipient"],.app.m.short .scr[data-s="time"]{inset:170px 0 0 0}
+.app.m.short .scr[data-s="recipient"]:has(.more.on){top:166px}
+.app.m.short .scr[data-s="wish"]{inset:170px 0 0 0}
 .app.m.short .scr[data-s="pay"]{inset:82px 0 0 0}
 .app.m.short .rc .in{padding-top:20px}
 .app.m.short .rc .hd{padding-bottom:12px}
@@ -794,7 +794,7 @@ body.demo #demo{display:block}
 .app.m .scr[data-s=open] .ec{top:calc(var(--hc,422px) - 134px);--es:.66} /* Figma 07 моб: конверт 343,2×224,4 на y 288, карта 198 ≈ диск «Woow» 196 – выходит без масштабирования */
 .app.m .lbox{left:16px;width:auto;right:16px;top:calc(var(--dy,300px) + 288px)}
 /* 19.11: на мобилке заголовок не поднимаем – он заходил на диск; поле ссылки ниже текста */ .app.m .scr[data-s=done].v .dn{top:calc(var(--dy,300px) + 130px)}.app.m .scr[data-s=done].v .dn2{top:calc(var(--dy,300px) + 234px)}
-/* 19.11: кнопка 334, как «Далее»; ссылка над ней с отступом 20 */ .app.m .dl{left:28px;right:28px;top:auto;bottom:20px;width:auto}.app.m .scr[data-s=done]:has(.dl:not([hidden])) .rlink{bottom:92px} /* 01.12: ссылки «Успеха» одного вида (Оля: «разными шрифтами – и размер, и цвет»): десктоп 18/24, мобилка 16/24, Medium, цвет текста, иконка 20 / 18, наведение – подчёркивание */.scr[data-s=done] :is(.lnk,.rlink){height:24px;font-size:18px;line-height:24px;font-weight:500;letter-spacing:-.01em;color:var(--ink);gap:12px}.scr[data-s=done] :is(.lnk,.rlink) svg{width:20px;height:20px}.scr[data-s=done] .lnk:hover{opacity:1}.scr[data-s=done] .rlink:hover{color:var(--ink)}.app:not(.m) .scr[data-s=done] .rlink{top:549px}.app:not(.m) .scr[data-s=done].nolnk .rlink{top:509px}.app:not(.m) .scr[data-s=done].v .rlink{top:524px}.app:not(.m) .scr[data-s=done]:has(.dl:not([hidden])) .rlink{top:585px}.again{position:absolute;left:1280px;top:740px;width:120px;height:120px;padding:0 12px;border-radius:50%;line-height:20px;text-align:center}.app.m .again{left:28px;right:28px;top:auto;bottom:20px;width:auto;height:52px;padding:0;border-radius:26px}.app.m .scr[data-s=done] :is(.lnk,.rlink){left:0;right:0;top:auto;justify-content:center;font-size:16px;gap:10px}.app.m .scr[data-s=done] :is(.lnk,.rlink) svg{width:18px;height:18px}.app.m .scr[data-s=done] .rlink{bottom:92px}.app.m .scr[data-s=done] .lnk{bottom:128px}.app.m .scr[data-s=done] .dl{bottom:84px}.app.m .scr[data-s=done]:has(.dl:not([hidden])) .rlink,.app.m .scr[data-s=done].v .rlink{bottom:156px}.app.m .scr[data-s=done] .lbox{left:28px;right:28px;width:auto;top:auto;bottom:84px;height:52px;padding:0 12px 0 20px;font-size:16px;font-weight:500}.app.m .scr[data-s=done] .lbox button{width:36px;height:36px}.app.m .scr[data-s=done] .lbox svg{width:20px;height:20px}
+/* 19.11: кнопка 334, как «Далее»; ссылка над ней с отступом 20 */ .app.m .dl{left:28px;right:28px;top:auto;bottom:20px;width:auto}.app.m .scr[data-s=done]:has(.dl:not([hidden])) .rlink{bottom:92px} /* 01.12: «Отправить сейчас» – десктоп 18/24, мобилка 16/24, Medium, цвет текста, иконка 20 / 18, наведение – подчёркивание; ссылка «Как выглядит подарок» убрана (Ден) */.scr[data-s=done] .lnk{height:24px;font-size:18px;line-height:24px;font-weight:500;letter-spacing:-.01em;color:var(--ink);gap:12px}.scr[data-s=done] .lnk svg{width:20px;height:20px}.scr[data-s=done] .lnk:hover{opacity:1}.again{position:absolute;left:1280px;top:740px;width:120px;height:120px;padding:0 12px;border-radius:50%;line-height:20px;text-align:center}.app.m .again{left:28px;right:28px;top:auto;bottom:20px;width:auto;height:52px;padding:0;border-radius:26px}.app.m .scr[data-s=done] .lnk{left:0;right:0;top:auto;justify-content:center;font-size:16px;gap:10px}.app.m .scr[data-s=done] .lnk svg{width:18px;height:18px}.app.m .scr[data-s=done] .lnk{bottom:92px}.app.m .scr[data-s=done] .dl{bottom:84px}.app.m .scr[data-s=done] .lbox{left:28px;right:28px;width:auto;top:auto;bottom:84px;height:52px;padding:0 12px 0 20px;font-size:16px;font-weight:500}.app.m .scr[data-s=done] .lbox button{width:36px;height:36px}.app.m .scr[data-s=done] .lbox svg{width:20px;height:20px}
 .app.m .dl .pill,.app.m .dl.pill{width:auto;height:52px;border-radius:26px;font-size:18px}
 .app.m .scr[data-s=woow],.app.m .scr[data-s=msg],.app.m .scr[data-s=card]{display:none;inset:0;flex-direction:column;align-items:center;padding:0 20px}
 .app.m .scr[data-s=woow].act,.app.m .scr[data-s=msg].act,.app.m .scr[data-s=card].act{display:flex}
@@ -941,7 +941,7 @@ body.demo #demo{display:block}
 
 /* шапка на «О картах»: меню и тема как на главной, без крестика и шагов */
 .app[data-s="about"] .nav,.app[data-s="about"] .hdr>.theme{opacity:1;pointer-events:auto}
-.app[data-s="about"] .logo{left:90px;top:29px}
+.app[data-s="about"] .logo{left:90px;top:28px}
 .app[data-s="about"] .close,.app[data-s="about"] .stepper,.app[data-s="bal"] .stepper{opacity:0;pointer-events:none}
 .app[data-s="about"] .stepper .sp,.app[data-s="bal"] .stepper .sp{pointer-events:none}
 .nav a.on{color:var(--ab-navon);font-weight:600;opacity:1}
@@ -1415,7 +1415,7 @@ body.demo #demo{display:block}
       <button class="lnk" id="lnk" data-a><span id="lnkT">Отправить сейчас</span><svg id="lnkI" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3.5l14 6.5-14 6.5 2.6-6.5L3 3.5zM5.6 10H17"/></svg></button>
       <div class="lbox" id="lbox" hidden data-a><span id="lnkV">mooon.by/g/kx4-92lp</span><button id="cpL" aria-label="Скопировать ссылку"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="5.5" width="8" height="8" rx="1.8"/><path d="M10.5 3.8V3.5a1.5 1.5 0 0 0-1.5-1.5H3.8A1.8 1.8 0 0 0 2 3.8V9a1.5 1.5 0 0 0 1.5 1.5H4"/></svg></button></div>
       <button class="pill dl" id="dl" hidden data-a><svg class="dli" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v9m0 0l-3.5-3.5M10 12l3.5-3.5M3.5 15.5h13"/></svg><svg class="chk" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 10.5l3.8 3.8L16 6.5"/></svg><span id="dlT">Скачать карту</span></button>
-      <button class="rlink" id="toRcpt" data-a>Как выглядит подарок<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg></button><button class="gbt again" id="again" data-a>Кого порадуем ещё?</button>
+      <button class="gbt again" id="again" data-a>Кого порадуем ещё?</button>
     </section>
 
     
@@ -1662,7 +1662,7 @@ function target(i,sc){const r=rel(i),a=Math.abs(r);if(S.flow==='p')return M?{cx:
     if(sc==='woow'||sc==='msg'||sc==='card'){const sl=slotOf(sc);return sl?{...sl,op:a===0?1:0}:{cx,cy:300,d:200,op:0}}
     if(sc==='pack'||sc==='open'||sc==='about'||sc==='bal')return {cx,cy:300,d:200,op:0};
     if(sc==='done')return {cx,cy:Math.min((H+36)/2-130,H-472)+58,d:116,op:a===0?1:0};
-    const SH=app.classList.contains('short'),bx=SH?44:52,by=SH?114:122,bd=SH?56:72;
+    const SH=app.classList.contains('short'),bx=SH?52:64,by=SH?122:134,bd=SH?72:96;
     if(sc==='pay'||sc==='chek')return {cx:bx,cy:by,d:bd,op:0};
     return {cx:bx,cy:by,d:bd,op:a===0?1:0}}
   if(sc==='home')return {cx:720,cy:470,d:300,op:0};
@@ -2427,7 +2427,7 @@ $('#aGo4').onclick=()=>{const n=$('#aName'),m=$('#aMail');const bn=!n.value.trim
 $('#aChg').onclick=()=>aShow('reg3');
 $('#aAgain').onclick=()=>toast('Письмо отправлено ещё раз');
 $('#toProf').onclick=()=>{aShow('login');openM2('gmA')};
-$('#toRcpt').onclick=()=>{if(!S.from.trim()&&!S.surprise)S.from='Денис';S.snd=!S.pdf;go('open')};
+/* 01.12: «Как выглядит подарок» на «Успехе» убрана (Ден); вид карты глазами отправителя (S.snd) остаётся на странице gift/?view=sender */
 
 
 /* ═════ 11 · О картах (16.11) ═════ */

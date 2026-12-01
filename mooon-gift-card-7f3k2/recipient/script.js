@@ -92,9 +92,9 @@
     if (M) {
       const SH = app.classList.contains('short');
       return {
-        cx: SH ? 44 : 52,
-        cy: SH ? 114 : 122,
-        d: SH ? 56 : 72,
+        cx: SH ? 52 : 64,
+        cy: SH ? 122 : 134,
+        d: SH ? 72 : 96,
         op: 1
       }
     }

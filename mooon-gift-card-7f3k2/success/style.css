@@ -345,6 +345,10 @@ input, textarea {
 }
 .logo svg {
   display: block;
+  width: 149px;
+  height: 28px
+}
+.app.m .logo svg {
   width: 117px;
   height: 22px
 }
@@ -363,7 +367,7 @@ input, textarea {
 }
 .app:not([data-s="home"]) .logo {
   left: 90px;
-  top: 47px
+  top: 44px
 }
 /* home header */
 .theme {
@@ -471,17 +475,11 @@ input, textarea {
 .scr[data-s=done].enter.in :is(.lnk, .lbox, .dl) {
   transition-delay: 320ms
 }
-.scr[data-s=done].enter.in .rlink {
-  transition-delay: 380ms
-}
 .scr[data-s=done].enter.in .again {
   transition-delay: 460ms
 }
 .app.m .scr[data-s=done].enter.in .lnk {
   transition-delay: 300ms
-}
-.app.m .scr[data-s=done].enter.in .rlink {
-  transition-delay: 340ms
 }
 .app.m .scr[data-s=done].enter.in :is(.lbox, .dl) {
   transition-delay: 380ms
@@ -938,13 +936,14 @@ textarea::placeholder {
   background: var(--chip);
   -webkit-backdrop-filter: blur(20px);
   backdrop-filter: blur(20px);
-  left: 102px;
-  top: 102px;
-  min-width: 95px;
-  height: 40px;
-  font-size: 18px;
+  left: 126px;
+  top: 110px;
+  min-width: 116px;
+  height: 48px;
+  padding: 0 14px;
+  font-size: 22px;
   font-weight: 600;
-  border-radius: 12px
+  border-radius: 14px
 }
 /* FORM SCREENS – spacing straight from Figma (label 24 + 4 + field 44, blocks 12 apart) */
 .app.m .scr::-webkit-scrollbar {
@@ -952,12 +951,16 @@ textarea::placeholder {
 }
 /* короткий экран (<720 по высоте артборда): всё важное – над кнопкой без скролла */
 .app.m.short .badge {
-  left: 84px;
-  top: 97px;
-  min-width: 84px;
-  height: 34px;
-  font-size: 16px;
-  border-radius: 11px
+  left: 102px;
+  top: 102px;
+  min-width: 95px;
+  height: 40px;
+  padding: 0 11px;
+  font-size: 18px;
+  border-radius: 12px
+}
+.app.m.short .scr:is([data-s="recipient"], [data-s="time"], [data-s="wish"]) {
+  padding-bottom: 92px
 }
 .app.m.short .scr {
   --g: 16px
@@ -1667,11 +1670,7 @@ body.demo #demo {
   bottom: 20px;
   width: auto
 }
-.app.m .scr[data-s=done]:has(.dl:not([hidden])) .rlink {
-  bottom: 92px
-}
-/* 01.12: ссылки «Успеха» одного вида (Оля: «разными шрифтами – и размер, и цвет»): десктоп 18/24, мобилка 16/24, Medium, цвет текста, иконка 20 / 18, наведение – подчёркивание */
-.scr[data-s=done] :is(.lnk, .rlink) {
+.scr[data-s=done] .lnk {
   height: 24px;
   font-size: 18px;
   line-height: 24px;
@@ -1680,27 +1679,12 @@ body.demo #demo {
   color: var(--ink);
   gap: 12px
 }
-.scr[data-s=done] :is(.lnk, .rlink) svg {
+.scr[data-s=done] .lnk svg {
   width: 20px;
   height: 20px
 }
 .scr[data-s=done] .lnk:hover {
   opacity: 1
-}
-.scr[data-s=done] .rlink:hover {
-  color: var(--ink)
-}
-.app:not(.m) .scr[data-s=done] .rlink {
-  top: 549px
-}
-.app:not(.m) .scr[data-s=done].nolnk .rlink {
-  top: 509px
-}
-.app:not(.m) .scr[data-s=done].v .rlink {
-  top: 524px
-}
-.app:not(.m) .scr[data-s=done]:has(.dl:not([hidden])) .rlink {
-  top: 585px
 }
 .again {
   position: absolute;
@@ -1723,7 +1707,7 @@ body.demo #demo {
   padding: 0;
   border-radius: 26px
 }
-.app.m .scr[data-s=done] :is(.lnk, .rlink) {
+.app.m .scr[data-s=done] .lnk {
   left: 0;
   right: 0;
   top: auto;
@@ -1731,21 +1715,15 @@ body.demo #demo {
   font-size: 16px;
   gap: 10px
 }
-.app.m .scr[data-s=done] :is(.lnk, .rlink) svg {
+.app.m .scr[data-s=done] .lnk svg {
   width: 18px;
   height: 18px
 }
-.app.m .scr[data-s=done] .rlink {
-  bottom: 92px
-}
 .app.m .scr[data-s=done] .lnk {
-  bottom: 128px
+  bottom: 92px
 }
 .app.m .scr[data-s=done] .dl {
   bottom: 84px
-}
-.app.m .scr[data-s=done]:has(.dl:not([hidden])) .rlink, .app.m .scr[data-s=done].v .rlink {
-  bottom: 156px
 }
 .app.m .scr[data-s=done] .lbox {
   left: 28px;
@@ -1818,39 +1796,6 @@ body.demo #demo {
   font-size: 14px;
   color: var(--sec);
   margin: 12px 0 6px
-}
-.rlink {
-  position: absolute;
-  left: 692px;
-  top: 610px;
-  font-size: 14px;
-  color: var(--sec);
-  display: flex;
-  gap: 8px;
-  align-items: center;
-  transition: color .2s
-}
-.app:not(.m) .scr[data-s=done].nolnk .rlink {
-  top: 509px
-}
-/* 24.11: без «Отправить ещё раз» ссылка встаёт на её место */
-.rlink:hover {
-  color: var(--ink)
-}
-.rlink svg {
-  width: 16px;
-  height: 16px;
-  transition: transform .4s var(--spring)
-}
-.rlink:hover svg {
-  transform: translateX(4px)
-}
-.app.m .rlink {
-  left: 0;
-  right: 0;
-  bottom: 72px;
-  top: auto;
-  justify-content: center
 }
 /* ═════ 13 · Состояния интерактива (Figma «Электронные карты», секция 13), 16.11 ═════
    Primary CTA: hover светлее и −2 px, тень шире; pressed ×0.97 темнее; disabled без тени; loading – спиннер (утверждён ранее).
