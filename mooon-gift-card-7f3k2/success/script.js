@@ -848,6 +848,11 @@ ${strip(p+'el',130,100.89,.606,-.796,7,'#fff',.22)}${strip(p+'er',390,100.89,-.6
   addEventListener('keydown', e => {
     if (e.key === 'Escape' && ov2.classList.contains('on')) closeM2()
   });
+  const tyDn = t => {
+    t = t.replace(/\+375[\d ()-]+\d/g, m => m.replace(/ /g, '\u00a0')).replace(/(\d) ([а-яё])/g, '$1\u00a0$2');
+    for (let i = 0; i < 2; i++) t = t.replace(/(^|[\s\u00a0])(в|во|на|по|с|со|к|и|а|у|о|об|от|до|за|из|не) /gi, '$1$2\u00a0');
+    return t
+  };
 
   function renderDone(k, anim) {
     const c = doneCopy(k),
@@ -857,7 +862,7 @@ ${strip(p+'el',130,100.89,.606,-.796,7,'#fff',.22)}${strip(p+'er',390,100.89,-.6
       box = $('#lbox'),
       dl = $('#dl');
     const apply = () => {
-      dn2.textContent = c.t;
+      dn2.textContent = tyDn(c.t);
       sc.classList.toggle('v', k === 'v');
       sc.classList.toggle('nolnk', k === 'a' || k === 'g');
       lnk.hidden = !c.l;
