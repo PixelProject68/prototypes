@@ -90,11 +90,11 @@
 
   function target() {
     if (M) {
-      const SH = app.classList.contains('short');
+      sumApply();
       return {
-        cx: SH ? 52 : 64,
-        cy: SH ? 122 : 134,
-        d: SH ? 72 : 96,
+        cx: SG.cx,
+        cy: SG.cy,
+        d: SG.d,
         op: 1
       }
     }
@@ -696,6 +696,38 @@
     $('#fMail').classList.remove('bad');
     upd()
   };
+  /* 01.12 (Ден): миниатюра на мобильных шагах 3–5 по свободному месту. T – верх диска, G – от диска до заголовка, REF – самая высокая форма шагов 3–5 («себе» с ошибкой email и согласия), 160 / 132 – плашка с самой длинной суммой «9999999 BYN» (своя сумма – до 7 цифр): диск от суммы не зависит, 104 – «Далее» (52 + 20) и зазор 32; fitS – предел без скролла (на низком экране нижний отступ 92). */
+  var SG;
+
+  function sumApply() {
+    const b = $('#badge'),
+      ss = $$('.scr[data-s="recipient"],.scr[data-s="time"],.scr[data-s="wish"]');
+    if (!M) {
+      b.style.left = b.style.top = '';
+      ss.forEach(x => x.style.top = '');
+      return
+    }
+    const SH = app.classList.contains('short'),
+      T = 86,
+      G = SH ? 12 : 14,
+      REF = SH ? 382 : 418,
+      bh = SH ? 40 : 48,
+      sc = ['recipient', 'time', 'wish'].includes(S.screen) ? S.screen : 'wish',
+      s = $(`.scr[data-s="${sc}"]`),
+      h = s ? [...s.children].reduce((m, e) => Math.max(m, e.offsetTop + e.offsetHeight), 0) : REF,
+      fitD = x => H - 104 - x - T - G,
+      fitS = x => H - (SH ? 92 : 104) - x - T - G,
+      dN = Math.min(W - 48 - (SH ? 132 : 160), Math.max(SH ? 72 : 96, fitD(REF))),
+      d = Math.floor(Math.min(dN, Math.max(SH ? 56 : 72, fitS(h))));
+    SG = {
+      d,
+      cx: 16 + d / 2,
+      cy: T + d / 2
+    };
+    b.style.left = (32 + d) + 'px';
+    b.style.top = (T + d / 2 - bh / 2) + 'px';
+    ss.forEach(x => x.style.top = (T + d + G) + 'px')
+  }
 
   function syncRecipient() {
     $('#sur').classList.toggle('on', S.surprise);
@@ -717,7 +749,13 @@
     if (S.consent || !S.pdf) recErr(false);
     $$('#more input,#more button').forEach(x => x.tabIndex = S.pdf ? 0 : -1)
   }
-  /* 01.12: тряска карточки согласия – затухающая, по горизонтали, 380 мс; при reduced motion – только красная ошибка */
+  if (window.ResizeObserver) {
+    const ro = new ResizeObserver(() => {
+      if (!M || !['recipient', 'time', 'wish'].includes(S.screen)) return;
+      layout()
+    });
+    $$('.scr[data-s="recipient"]>*,.scr[data-s="time"]>*,.scr[data-s="wish"]>*').forEach(e => ro.observe(e))
+  } /* 01.12: тряска карточки согласия – затухающая, по горизонтали, 380 мс; при reduced motion – только красная ошибка */
   function consShake(el) {
     if (!el || !el.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     el.animate([{

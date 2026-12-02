@@ -1411,7 +1411,8 @@ input, textarea {
   padding: 0 14px;
   font-size: 22px;
   font-weight: 600;
-  border-radius: 14px
+  border-radius: 14px;
+  transition: opacity .5s, transform .6s var(--spring), left .95s var(--spring), top .95s var(--spring)
 }
 /* FORM SCREENS – spacing straight from Figma (label 24 + 4 + field 44, blocks 12 apart) */
 .app.m .scr[data-s="recipient"] {
@@ -1428,6 +1429,12 @@ input, textarea {
 /* 05.11: отступ от шапки до контента меньше на всех мобильных шагах (−18…−36) */
 .app.m .scr[data-s="recipient"] {
   inset: 196px 0 0 0
+}
+.app.m .scr:is([data-s="recipient"], [data-s="time"], [data-s="wish"]) {
+  transition: top .95s var(--spring)
+}
+.app.m:not(.short) .scr:is([data-s="recipient"], [data-s="time"], [data-s="wish"]) {
+  padding-bottom: 104px
 }
 .app.m .scr[data-s="recipient"]:has(.more.on) {
   top: 190px

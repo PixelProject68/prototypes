@@ -491,12 +491,12 @@ input,textarea{font:inherit;color:inherit;border:0;outline:0;background:none}
 .app.m .dv.on{font-size:22px;font-weight:500;color:var(--ink)}
 .app.m .dhit{display:block;position:absolute;left:0;right:0;height:120px;touch-action:none;z-index:5}
 /* badge: 95×40 pill at 102/116 */
-.app.m .badge{background:var(--chip);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);left:126px;top:110px;min-width:116px;height:48px;padding:0 14px;font-size:22px;font-weight:600;border-radius:14px}
+.app.m .badge{background:var(--chip);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);left:126px;top:110px;min-width:116px;height:48px;padding:0 14px;font-size:22px;font-weight:600;border-radius:14px;transition:opacity .5s,transform .6s var(--spring),left .95s var(--spring),top .95s var(--spring)}
 /* FORM SCREENS – spacing straight from Figma (label 24 + 4 + field 44, blocks 12 apart) */
 .app.m .scr[data-s="recipient"],.app.m .scr[data-s="time"],.app.m .scr[data-s="wish"],.app.m .scr[data-s="pay"]{overflow-y:auto;overflow-x:hidden;padding:0 16px 24px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;scrollbar-width:none}
 .app.m .scr::-webkit-scrollbar{display:none}
 /* 05.11: отступ от шапки до контента меньше на всех мобильных шагах (−18…−36) */
-.app.m .scr[data-s="recipient"]{inset:196px 0 0 0}
+.app.m .scr[data-s="recipient"]{inset:196px 0 0 0}.app.m .scr:is([data-s="recipient"],[data-s="time"],[data-s="wish"]){transition:top .95s var(--spring)}.app.m:not(.short) .scr:is([data-s="recipient"],[data-s="time"],[data-s="wish"]){padding-bottom:104px}
 .app.m .scr[data-s="recipient"]:has(.more.on){top:190px}
 .app.m .scr[data-s="time"]{inset:196px 0 0 0}
 .app.m .scr[data-s="wish"]{inset:196px 0 0 0}
@@ -1662,7 +1662,7 @@ function target(i,sc){const r=rel(i),a=Math.abs(r);if(S.flow==='p')return M?{cx:
     if(sc==='woow'||sc==='msg'||sc==='card'){const sl=slotOf(sc);return sl?{...sl,op:a===0?1:0}:{cx,cy:300,d:200,op:0}}
     if(sc==='pack'||sc==='open'||sc==='about'||sc==='bal')return {cx,cy:300,d:200,op:0};
     if(sc==='done')return {cx,cy:Math.min((H+36)/2-130,H-472)+58,d:116,op:a===0?1:0};
-    const SH=app.classList.contains('short'),bx=SH?52:64,by=SH?122:134,bd=SH?72:96;
+    if(!SG)sumApply();const bx=SG.cx,by=SG.cy,bd=SG.d;
     if(sc==='pay'||sc==='chek')return {cx:bx,cy:by,d:bd,op:0};
     return {cx:bx,cy:by,d:bd,op:a===0?1:0}}
   if(sc==='home')return {cx:720,cy:470,d:300,op:0};
@@ -1672,7 +1672,7 @@ function target(i,sc){const r=rel(i),a=Math.abs(r);if(S.flow==='p')return M?{cx:
   if(sc==='pack'||sc==='open'||sc==='about'||sc==='bal')return {cx:720,cy:470,d:300,op:0};
   if(a===0)return {cx:325,cy:415,d:470,op:1};return {cx:325,cy:415,d:200,op:0}}
 /* 24.11 (Ден): карусель в перспективе. Только пластик (25.11 диски вернули плоскими). Точка схода – центр выбранной карты; соседние повёрнуты к центру и под вуалью цвета фона. cfS – где поставить центр, чтобы край u встал в точку T на экране; cfE – где на экране окажется край u; cfM – готовая матрица проекции (плоская: глубины после проекции нет, порядок слоёв задаёт z-index – так Safari не сортирует и не режет слои по глубине) */ function cfM(px,py,X,Y,z,th,al,s,ox,oy,P){const r=th*Math.PI/180,k=Math.sin(r)/P,c=Math.cos(r),ca=Math.cos(al*Math.PI/180),sa=Math.sin(al*Math.PI/180),w0=1-z/P,m11=s*ca*(c+px*k),m12=s*sa+s*ca*py*k,m14=s*ca*k,m21=-s*sa*(c+px*k),m22=s*ca-s*sa*py*k,m24=-s*sa*k,f=v=>+v.toFixed(8);return `matrix3d(${f(m11)},${f(m12)},0,${f(m14)},${f(m21)},${f(m22)},0,${f(m24)},0,0,1,0,${f(px*w0+X-ox*m11-oy*m21)},${f(py*w0+Y-ox*m12-oy*m22)},0,${f(w0-ox*m14-oy*m24)})`} function cfS(T,th,z,u,P){const r=th*Math.PI/180;return T*(P-z+u*Math.sin(r))/P-u*Math.cos(r)} function cfE(X,th,z,u,P){const r=th*Math.PI/180;return (X+u*Math.cos(r))*P/(P-(z-u*Math.sin(r)))} const put=(el,t,k=1)=>{const d=t.d*k;el.style.transform=`translate(${t.cx-d/2}px,${t.cy-d/2}px) scale(${d/380})`}
-function layout(intro){
+function layout(intro){sumApply();
   const sc=S.screen;
   items.forEach((it,i)=>{
     const r=rel(i),a=Math.abs(r),el=it.el,t=target(i,sc);
@@ -1917,13 +1917,13 @@ function selfSwap(){
 $('#cons').onclick=()=>{S.consent=!S.consent;syncRecipient();upd()};
 $('#cons2').onclick=()=>{S.ads=!S.ads;syncRecipient()};
 $('#email').oninput=e=>{S.email=e.target.value;$('#fMail').classList.remove('bad');upd()};
-function syncRecipient(){
+/* 01.12 (Ден): миниатюра на мобильных шагах 3–5 по свободному месту. T – верх диска, G – от диска до заголовка, REF – самая высокая форма шагов 3–5 («себе» с ошибкой email и согласия), 160 / 132 – плашка с самой длинной суммой «9999999 BYN» (своя сумма – до 7 цифр): диск от суммы не зависит, 104 – «Далее» (52 + 20) и зазор 32; fitS – предел без скролла (на низком экране нижний отступ 92). */var SG;function sumApply(){const b=$('#badge'),ss=$$('.scr[data-s="recipient"],.scr[data-s="time"],.scr[data-s="wish"]');if(!M){b.style.left=b.style.top='';ss.forEach(x=>x.style.top='');return}const SH=app.classList.contains('short'),T=86,G=SH?12:14,REF=SH?382:418,bh=SH?40:48,sc=['recipient','time','wish'].includes(S.screen)?S.screen:'wish',s=$(`.scr[data-s="${sc}"]`),h=s?[...s.children].reduce((m,e)=>Math.max(m,e.offsetTop+e.offsetHeight),0):REF,fitD=x=>H-104-x-T-G,fitS=x=>H-(SH?92:104)-x-T-G,dN=Math.min(W-48-(SH?132:160),Math.max(SH?72:96,fitD(REF))),d=Math.floor(Math.min(dN,Math.max(SH?56:72,fitS(h))));SG={d,cx:16+d/2,cy:T+d/2};b.style.left=(32+d)+'px';b.style.top=(T+d/2-bh/2)+'px';ss.forEach(x=>x.style.top=(T+d+G)+'px')}function syncRecipient(){
   $('#sur').classList.toggle('on',S.surprise);$('#sur').setAttribute('aria-checked',S.surprise);$('.scr[data-s="recipient"]').classList.toggle('surp',S.surprise);
   const fr=$('#from');fr.disabled=S.surprise;fr.placeholder=S.surprise?'подпись скрыта':'ваше имя';$('#fFrom').classList.toggle('dis',S.surprise);
   $('#pdf').classList.toggle('on',S.pdf);$('#pdf').setAttribute('aria-checked',S.pdf);
   $('#more').classList.toggle('on',S.pdf);$('.scr[data-s="recipient"]').classList.toggle('self',S.pdf);$$('.nself input,button.nself').forEach(x=>x.tabIndex=S.pdf?-1:0);$('#cons').classList.toggle('on',S.consent);$('#cons').setAttribute('aria-checked',S.consent);$('#cons2').classList.toggle('on',S.ads);$('#cons2').setAttribute('aria-checked',S.ads);if(S.consent||!S.pdf)recErr(false);
   $$('#more input,#more button').forEach(x=>x.tabIndex=S.pdf?0:-1)}
-/* 01.12: тряска карточки согласия – затухающая, по горизонтали, 380 мс; при reduced motion – только красная ошибка */function consShake(el){if(!el||!el.animate||matchMedia('(prefers-reduced-motion: reduce)').matches)return;el.animate([{transform:'translateX(0)'},{transform:'translateX(-8px)',offset:.14},{transform:'translateX(7px)',offset:.32},{transform:'translateX(-5px)',offset:.5},{transform:'translateX(3px)',offset:.68},{transform:'translateX(-1px)',offset:.85},{transform:'translateX(0)'}],{duration:380,easing:'ease-out'})}function recErr(on){$('.scr[data-s="recipient"]').classList.toggle('rcerr',on);$('#cons').classList.toggle('err',on);$('#rErr').classList.toggle('on',on)}const recOk=()=>S.pdf?(mailOk(S.email)&&S.consent):(phoneOk()&&(S.surprise||S.from.trim().length>0));
+if(window.ResizeObserver){const ro=new ResizeObserver(()=>{if(!M||!['recipient','time','wish'].includes(S.screen))return;layout()});$$('.scr[data-s="recipient"]>*,.scr[data-s="time"]>*,.scr[data-s="wish"]>*').forEach(e=>ro.observe(e))}/* 01.12: тряска карточки согласия – затухающая, по горизонтали, 380 мс; при reduced motion – только красная ошибка */function consShake(el){if(!el||!el.animate||matchMedia('(prefers-reduced-motion: reduce)').matches)return;el.animate([{transform:'translateX(0)'},{transform:'translateX(-8px)',offset:.14},{transform:'translateX(7px)',offset:.32},{transform:'translateX(-5px)',offset:.5},{transform:'translateX(3px)',offset:.68},{transform:'translateX(-1px)',offset:.85},{transform:'translateX(0)'}],{duration:380,easing:'ease-out'})}function recErr(on){$('.scr[data-s="recipient"]').classList.toggle('rcerr',on);$('#cons').classList.toggle('err',on);$('#rErr').classList.toggle('on',on)}const recOk=()=>S.pdf?(mailOk(S.email)&&S.consent):(phoneOk()&&(S.surprise||S.from.trim().length>0));
 function recHint(){ // show what is wrong after a failed attempt
   if(!S.pdf&&!phoneOk())$('#fPhone').classList.add('bad');
   if(S.pdf&&!mailOk(S.email))$('#fMail').classList.add('bad');
