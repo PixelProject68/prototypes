@@ -492,9 +492,6 @@ input, textarea {
   position: relative;
   z-index: 2
 }
-.app:not(.m) .sp :is(.n, .lb) {
-  top: 1px
-}
 .sp .n {
   transition: color .14s
 }
@@ -781,9 +778,6 @@ input, textarea {
   place-items: center;
   transition: opacity .5s, transform .6s var(--spring);
   transform: translateX(0)
-}
-.badge {
-  padding-top: 4px
 }
 /* ── form ── */
 .lab {
@@ -1646,6 +1640,19 @@ input, textarea {
   }
 }
 /* ── итог: ошибка оплаты ── */
+.fill {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--hc, 450px) - 238px);
+  width: 240px;
+  height: 240px;
+  margin-left: -120px
+}
+.fill i {
+  position: absolute;
+  display: block;
+  border-radius: 50%
+}
 .next.err {
   background: var(--violet)
 }
@@ -1654,6 +1661,12 @@ input, textarea {
   display: none
 }
 /* ── мобилка ── */
+.app.m .fill {
+  top: calc(var(--hc, 422px) - 162px);
+  width: 160px;
+  height: 160px;
+  margin-left: -80px
+}
 .app.m .mbadge {
   display: grid;
   margin-top: 14px;

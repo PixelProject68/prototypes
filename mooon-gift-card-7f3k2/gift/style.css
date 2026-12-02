@@ -575,9 +575,6 @@ input, textarea {
   opacity: 0;
   pointer-events: none
 }
-.badge {
-  padding-top: 4px
-}
 /* ── form ── */
 textarea::placeholder {
   color: var(--mute);
@@ -1115,6 +1112,26 @@ textarea::placeholder {
     opacity: 1;
     transform: none
   }
+}
+/* ── итог: ошибка оплаты ── */
+.fill {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--hc, 450px) - 238px);
+  width: 240px;
+  height: 240px;
+  margin-left: -120px
+}
+.fill i {
+  position: absolute;
+  display: block;
+  border-radius: 50%
+}
+.fill .fsh {
+  inset: -2%;
+  background: #46307F;
+  transform: translateX(125%);
+  z-index: 1
 }
 /* ── конверт: общий для упаковки и получателя (520×340, масштабируется) ──
    Задник, перед и клапан – из одного контура EC_PATH (верх – линия сгиба, низ – радиус 18).
@@ -1874,6 +1891,12 @@ body.demo #demo {
   margin: 8px 0
 }
 /* ── мобилка ── */
+.app.m .fill {
+  top: calc(var(--hc, 422px) - 162px);
+  width: 160px;
+  height: 160px;
+  margin-left: -80px
+}
 .app.m .scr[data-s=open] .ec {
   top: calc(var(--hc, 422px) - 134px);
   --es: .66
