@@ -569,6 +569,9 @@ input, textarea {
   width: 16px;
   height: 16px
 }
+.close .xm {
+  display: none
+}
 /* ── screens ── */
 .scr {
   position: absolute;
@@ -1223,8 +1226,14 @@ input, textarea {
   height: 44px
 }
 .app.m .close svg {
-  width: 14px;
-  height: 14px
+  width: 20px;
+  height: 20px
+}
+.app.m .close .xs {
+  display: none
+}
+.app.m .close .xm {
+  display: block
 }
 .app.m .back {
   display: grid;

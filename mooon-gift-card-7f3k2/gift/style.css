@@ -399,6 +399,11 @@ input, textarea {
   opacity: 0;
   pointer-events: none
 }
+/* шаг = «кожа» (кружок 22 в ::before: обводка или серый «пройден») + цифра и подпись поверх; активная пилюля в покое – фон кнопки,
+   во время смены шага – капля .spb (SVG) между кожей и текстом, см. spPlay */
+.gm .x .xm {
+  display: none
+}
 /* ── screens ── */
 .scr {
   position: absolute;
@@ -855,6 +860,28 @@ textarea::placeholder {
 .app.m:not([data-s="home"]) .logo {
   opacity: 0;
   pointer-events: none
+}
+.app.m .gm .x .xs {
+  display: none
+}
+.app.m .gm .x .xm {
+  display: block
+}
+.app.m #gmA .x, .app.m #gmF .x {
+  width: 44px;
+  height: 44px
+}
+.app.m #gmA .x {
+  right: 4px;
+  top: 22px
+}
+.app.m #gmF .x {
+  right: 14px;
+  top: 14px
+}
+.app.m #gmA .x svg, .app.m #gmF .x svg {
+  width: 20px;
+  height: 20px
 }
 /* home: burger ↔ close, full-screen menu */
 .app.m {
