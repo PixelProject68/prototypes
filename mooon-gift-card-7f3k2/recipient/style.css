@@ -373,12 +373,12 @@ input, textarea {
   top: 28px;
   height: 26px;
   display: flex;
-  gap: 26px;
+  gap: 28px;
   font-size: 18px;
   transition: opacity .4s
 }
 .nav a:last-child {
-  margin-left: 10px
+  margin-left: 12px
 }
 .nav a {
   color: var(--ink);
@@ -402,8 +402,8 @@ input, textarea {
   background: var(--glass);
   border: 1px solid var(--glass-line);
   display: flex;
-  padding: 3px;
-  gap: 2px;
+  padding: 4px;
+  gap: 4px;
   transition: opacity .4s
 }
 .theme button {
@@ -508,7 +508,7 @@ input, textarea {
 .sp.on {
   background: var(--sel);
   color: var(--on-sel);
-  padding: 0 13.2px
+  padding: 0 12px
 }
 .sp.on .lb {
   display: inline
@@ -767,7 +767,7 @@ input, textarea {
   top: 666px;
   min-width: 100px;
   height: 38px;
-  padding: 0 11px;
+  padding: 0 12px;
   border-radius: 12px;
   background: var(--chip-on);
   border: 1px solid var(--glass-line);
@@ -849,7 +849,7 @@ input, textarea {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 0 17px;
+  padding: 0 16px;
   font-size: 16px;
   font-weight: 500;
   cursor: pointer;
@@ -925,7 +925,7 @@ input, textarea {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 19px;
+  padding: 0 20px;
   cursor: pointer;
   text-align: left;
   transition: background .3s;
@@ -944,7 +944,7 @@ input, textarea {
   display: block;
   font-size: 14px;
   color: var(--sec);
-  margin-top: 2px
+  margin-top: 4px
 }
 .tg {
   width: 44px;
@@ -1007,7 +1007,7 @@ input, textarea {
   display: flex;
   align-items: center;
   gap: 16px;
-  padding: 0 19px;
+  padding: 0 20px;
   cursor: pointer;
   text-align: left;
   transition: background .3s
@@ -1023,7 +1023,7 @@ input, textarea {
   display: block;
   font-size: 14px;
   color: var(--sec);
-  margin-top: 3px;
+  margin-top: 4px;
   text-underline-offset: 2px
 }
 .cons2 {
@@ -1107,8 +1107,8 @@ input, textarea {
   background: var(--field);
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 0 12px 0 18px;
+  gap: 12px;
+  padding: 0 12px 0 20px;
   font-size: 14px;
   font-weight: 500;
   text-align: left;
@@ -1327,7 +1327,7 @@ input, textarea {
   background: none;
   color: var(--ink);
   font-weight: 700;
-  padding: 0 0 3px
+  padding: 0 0 4px
 }
 /* home: burger ↔ close, full-screen menu */
 .app.m {
@@ -1359,7 +1359,7 @@ input, textarea {
   margin-bottom: 8px
 }
 .app.m .ttl:has(+.sub) {
-  margin-bottom: 14px
+  margin-bottom: 16px
 }
 .app.m .scr[data-s="recipient"] .ttl {
   margin-bottom: var(--g)
@@ -1402,7 +1402,7 @@ input, textarea {
   top: 110px;
   min-width: 116px;
   height: 48px;
-  padding: 0 14px;
+  padding: 0 16px;
   font-size: 22px;
   font-weight: 600;
   border-radius: 14px;
@@ -1439,7 +1439,7 @@ input, textarea {
   top: 102px;
   min-width: 95px;
   height: 40px;
-  padding: 0 11px;
+  padding: 0 12px;
   font-size: 18px;
   border-radius: 12px
 }
@@ -1486,7 +1486,7 @@ input, textarea {
   margin-top: 0
 }
 .app.m #fFrom+.lab {
-  margin-top: 10px
+  margin-top: 12px
 }
 .app.m .fld {
   position: relative;
@@ -1495,7 +1495,7 @@ input, textarea {
   width: auto !important;
   height: 44px;
   border-radius: 14px;
-  padding: 0 17px
+  padding: 0 16px
 }
 .app.m .fld, .app.m .fld input {
   font-size: 14px
@@ -1508,8 +1508,8 @@ input, textarea {
   box-sizing: border-box;
   height: 44px;
   border-radius: 16px;
-  gap: 14px;
-  padding: 0 17px;
+  gap: 16px;
+  padding: 0 16px;
   font-size: 16px;
   font-weight: 600
 }
@@ -1522,7 +1522,7 @@ input, textarea {
   height: 68px;
   margin-top: var(--g);
   border-radius: 16px;
-  padding: 0 17px
+  padding: 0 16px
 }
 .app.m .pdf small {
   color: var(--sec)
@@ -1549,8 +1549,8 @@ input, textarea {
   height: 86px;
   margin-top: 12px;
   border-radius: 16px;
-  gap: 14px;
-  padding: 0 17px
+  gap: 16px;
+  padding: 0 16px
 }
 .app.m .cons b {
   font-size: 16px;
@@ -1560,7 +1560,7 @@ input, textarea {
 .app.m .cons u {
   font-size: 14px;
   color: var(--sec);
-  margin-top: 2px
+  margin-top: 4px
 }
 .app.m .ai {
   position: relative;
@@ -1650,7 +1650,7 @@ input, textarea {
 /* ── мобилка ── */
 .app.m .mbadge {
   display: grid;
-  margin-top: 14px;
+  margin-top: 16px;
   min-width: 95px;
   height: 40px;
   font-size: 18px;
@@ -1668,14 +1668,14 @@ input, textarea {
   display: block;
   font-size: 14px;
   color: var(--sec);
-  margin: 12px 0 6px
+  margin: 12px 0 8px
 }
 .an {
   font-size: 12px;
-  line-height: 19px;
+  line-height: 20px;
   color: var(--sec);
   text-align: center;
-  margin: 14px 0 0
+  margin: 16px 0 0
 }
 /* ═════ 13 · Состояния интерактива (Figma «Электронные карты», секция 13), 16.11 ═════
    Primary CTA: hover светлее и −2 px, тень шире; pressed ×0.97 темнее; disabled без тени; loading – спиннер (утверждён ранее).
@@ -1834,4 +1834,10 @@ input, textarea {
 }
 .app.m .scr:is([data-s="recipient"], [data-s="time"], [data-s="wish"], [data-s="pay"], [data-s="porder"]) {
   padding-bottom: 110px
+}
+.app.m .next {
+  line-height: 24px
+}
+.next {
+  line-height: 20px
 }

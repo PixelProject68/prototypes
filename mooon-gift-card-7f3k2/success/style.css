@@ -380,8 +380,8 @@ input, textarea {
   background: var(--glass);
   border: 1px solid var(--glass-line);
   display: flex;
-  padding: 3px;
-  gap: 2px;
+  padding: 4px;
+  gap: 4px;
   transition: opacity .4s
 }
 .theme button {
@@ -583,7 +583,7 @@ input, textarea {
   top: 666px;
   min-width: 100px;
   height: 38px;
-  padding: 0 11px;
+  padding: 0 12px;
   border-radius: 12px;
   background: var(--chip-on);
   border: 1px solid var(--glass-line);
@@ -617,7 +617,7 @@ textarea::placeholder {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 19px;
+  padding: 0 20px;
   cursor: pointer;
   text-align: left;
   transition: background .3s;
@@ -636,7 +636,7 @@ textarea::placeholder {
   display: block;
   font-size: 14px;
   color: var(--sec);
-  margin-top: 2px
+  margin-top: 4px
 }
 /* ── receipt ── */
 .rr {
@@ -654,7 +654,7 @@ textarea::placeholder {
   display: block;
   font-size: 12px;
   color: var(--sec);
-  margin-bottom: 2px
+  margin-bottom: 4px
 }
 .rr span.v {
   display: block;
@@ -763,7 +763,7 @@ textarea::placeholder {
 .hh span {
   display: block;
   overflow: hidden;
-  padding-bottom: 6px;
+  padding-bottom: 8px;
   margin-bottom: -6px
 }
 .hh span b {
@@ -940,7 +940,7 @@ textarea::placeholder {
   top: 110px;
   min-width: 116px;
   height: 48px;
-  padding: 0 14px;
+  padding: 0 16px;
   font-size: 22px;
   font-weight: 600;
   border-radius: 14px;
@@ -963,7 +963,7 @@ textarea::placeholder {
   top: 102px;
   min-width: 95px;
   height: 40px;
-  padding: 0 11px;
+  padding: 0 12px;
   font-size: 18px;
   border-radius: 12px
 }
@@ -975,7 +975,7 @@ textarea::placeholder {
 }
 /* отступ от шапки до контента – вдвое меньше, освободившееся место отдано самому контенту */
 .app.m.short .rr {
-  padding: 12px 0 10px
+  padding: 12px 0 12px
 }
 /* фон под нижней панелью Safari (iOS рисует её поверх страницы) – без полосы смены цвета */
 .app.m {
@@ -992,13 +992,13 @@ textarea::placeholder {
   height: 68px;
   margin-top: var(--g);
   border-radius: 16px;
-  padding: 0 17px
+  padding: 0 16px
 }
 .app.m .pdf small {
   color: var(--sec)
 }
 .app.m #when {
-  margin-top: 18px
+  margin-top: 20px
 }
 .app.m #when.on {
   display: grid;
@@ -1020,7 +1020,7 @@ textarea::placeholder {
 /* PAY: receipt 358, rows 63 apart, label 11 / value 14 */
 .app.m .rr {
   height: auto;
-  padding: 14px 0 13px;
+  padding: 16px 0 12px;
   align-items: flex-start;
   border-bottom: 1px solid var(--hair)
 }
@@ -1032,13 +1032,13 @@ textarea::placeholder {
   font-size: 12px;
   font-weight: 500;
   color: var(--sec);
-  margin-bottom: 1px;
-  line-height: 15px
+  margin-bottom: 0px;
+  line-height: 16px
 }
 .app.m .rr span.v {
   font-size: 14px;
   font-weight: 500;
-  line-height: 19px;
+  line-height: 20px;
   max-width: none;
   white-space: normal
 }
@@ -1066,7 +1066,7 @@ textarea::placeholder {
   width: auto;
   top: calc(var(--dy, 300px) + 234px);
   font-size: 14px;
-  line-height: 19px;
+  line-height: 20px;
   color: var(--sec)
 }
 .app.m .lnk {
@@ -1075,7 +1075,7 @@ textarea::placeholder {
   top: auto;
   bottom: 20px;
   justify-content: center;
-  gap: 10px;
+  gap: 12px;
   font-size: 16px
 }
 .app.m .lnk svg {
@@ -1353,7 +1353,7 @@ textarea::placeholder {
   letter-spacing: .14em;
   text-transform: uppercase;
   color: var(--sec);
-  padding: 8px 6px;
+  padding: 8px 8px;
   transition: color .2s, opacity .4s
 }
 .skip:hover {
@@ -1392,7 +1392,7 @@ textarea::placeholder {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 14px 0 17px;
+  padding: 0 16px 0 16px;
   font-size: 14px
 }
 .lbox button {
@@ -1432,7 +1432,7 @@ textarea::placeholder {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: 12px;
   box-shadow: 0 14px 28px -12px rgba(68, 45, 124, .7);
   transition: transform .35s var(--spring), box-shadow .3s, filter .2s
 }
@@ -1468,7 +1468,7 @@ textarea::placeholder {
 .pillc {
   position: absolute;
   height: 50px;
-  padding: 0 57px;
+  padding: 0 56px;
   border-radius: 25px;
   background: var(--violet);
   color: var(--on-violet);
@@ -1542,11 +1542,11 @@ textarea::placeholder {
   font-size: 14px;
   line-height: 20px;
   color: var(--sec);
-  margin-top: 6px
+  margin-top: 8px
 }
 #gmS {
   width: 440px;
-  padding: 32px 33px 33px;
+  padding: 32px 32px 32px;
   text-align: center;
   background: linear-gradient(var(--card), var(--card)), var(--bg)
 }
@@ -1576,7 +1576,7 @@ textarea::placeholder {
   bottom: 14px;
   z-index: 90;
   width: 236px;
-  padding: 12px 13px 13px;
+  padding: 12px 12px 12px;
   border-radius: 16px;
   background: var(--modal);
   border: 1px solid var(--glass-line);
@@ -1605,7 +1605,7 @@ body.demo #demo {
   display: flex;
   align-items: center;
   gap: 8px;
-  margin: 7px 0;
+  margin: 8px 0;
   cursor: pointer
 }
 #demo select {
@@ -1615,7 +1615,7 @@ body.demo #demo {
   border: 1px solid var(--glass-line);
   background: var(--field);
   padding: 0 8px;
-  margin: 3px 0 7px;
+  margin: 4px 0 8px;
   font-size: 12px;
   color: var(--ink)
 }
@@ -1632,7 +1632,7 @@ body.demo #demo {
   background: var(--violet);
   color: var(--on-violet);
   font-weight: 600;
-  margin-top: 6px
+  margin-top: 8px
 }
 #demo hr {
   border: 0;
@@ -1718,7 +1718,7 @@ body.demo #demo {
   top: auto;
   justify-content: center;
   font-size: 16px;
-  gap: 10px
+  gap: 12px
 }
 .app.m .scr[data-s=done] .lnk svg {
   width: 18px;
@@ -1757,7 +1757,7 @@ body.demo #demo {
 }
 .app.m .mbadge {
   display: grid;
-  margin-top: 14px;
+  margin-top: 16px;
   min-width: 95px;
   height: 40px;
   font-size: 18px;
@@ -1800,7 +1800,7 @@ body.demo #demo {
   display: block;
   font-size: 14px;
   color: var(--sec);
-  margin: 12px 0 6px
+  margin: 12px 0 8px
 }
 /* ═════ 13 · Состояния интерактива (Figma «Электронные карты», секция 13), 16.11 ═════
    Primary CTA: hover светлее и −2 px, тень шире; pressed ×0.97 темнее; disabled без тени; loading – спиннер (утверждён ранее).
@@ -1926,4 +1926,10 @@ body.demo #demo {
 /* мобилка: подвал с кнопкой. Контент не срезается по линии, а уходит под размытие, которое плавно нарастает книзу (два слоя: слабое и сильное) */
 .app.m .scr:is([data-s="recipient"], [data-s="time"], [data-s="wish"], [data-s="pay"], [data-s="porder"]) {
   padding-bottom: 110px
+}
+.pill, .pillc, .app.m .again, .app.m .dl .pill {
+  line-height: 24px
+}
+.again {
+  line-height: 20px
 }

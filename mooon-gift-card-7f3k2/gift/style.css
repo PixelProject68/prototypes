@@ -374,8 +374,8 @@ input, textarea {
   background: var(--glass);
   border: 1px solid var(--glass-line);
   display: flex;
-  padding: 3px;
-  gap: 2px;
+  padding: 4px;
+  gap: 4px;
   transition: opacity .4s
 }
 .theme button {
@@ -559,7 +559,7 @@ input, textarea {
   top: 666px;
   min-width: 100px;
   height: 38px;
-  padding: 0 11px;
+  padding: 0 12px;
   border-radius: 12px;
   background: var(--chip-on);
   border: 1px solid var(--glass-line);
@@ -622,7 +622,7 @@ textarea::placeholder {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 19px;
+  padding: 0 20px;
   cursor: pointer;
   text-align: left;
   transition: background .3s;
@@ -641,7 +641,7 @@ textarea::placeholder {
   display: block;
   font-size: 14px;
   color: var(--sec);
-  margin-top: 2px
+  margin-top: 4px
 }
 .cons {
   position: absolute;
@@ -655,7 +655,7 @@ textarea::placeholder {
   display: flex;
   align-items: center;
   gap: 16px;
-  padding: 0 19px;
+  padding: 0 20px;
   cursor: pointer;
   text-align: left;
   transition: background .3s
@@ -671,7 +671,7 @@ textarea::placeholder {
   display: block;
   font-size: 14px;
   color: var(--sec);
-  margin-top: 3px;
+  margin-top: 4px;
   text-underline-offset: 2px
 }
 /* ── receipt ── */
@@ -690,7 +690,7 @@ textarea::placeholder {
   display: block;
   font-size: 12px;
   color: var(--sec);
-  margin-bottom: 2px
+  margin-bottom: 4px
 }
 .rr span.v {
   display: block;
@@ -713,7 +713,7 @@ textarea::placeholder {
   text-underline-offset: 3px
 }
 .tot {
-  margin: 6px -24px 0;
+  margin: 8px -24px 0;
   padding: 0 24px;
   height: 98px;
   border-top: 1px dashed var(--hair-2);
@@ -886,7 +886,7 @@ textarea::placeholder {
   margin-bottom: 8px
 }
 .app.m .ttl:has(+.sub) {
-  margin-bottom: 14px
+  margin-bottom: 16px
 }
 .app.m .ttl.c {
   position: absolute;
@@ -922,7 +922,7 @@ textarea::placeholder {
   top: 110px;
   min-width: 116px;
   height: 48px;
-  padding: 0 14px;
+  padding: 0 16px;
   font-size: 22px;
   font-weight: 600;
   border-radius: 14px;
@@ -945,7 +945,7 @@ textarea::placeholder {
   top: 102px;
   min-width: 95px;
   height: 40px;
-  padding: 0 11px;
+  padding: 0 12px;
   font-size: 18px;
   border-radius: 12px
 }
@@ -957,7 +957,7 @@ textarea::placeholder {
 }
 /* отступ от шапки до контента – вдвое меньше, освободившееся место отдано самому контенту */
 .app.m.short .rr {
-  padding: 12px 0 10px
+  padding: 12px 0 12px
 }
 .app.m.short .tot {
   height: 72px
@@ -977,7 +977,7 @@ textarea::placeholder {
   height: 68px;
   margin-top: var(--g);
   border-radius: 16px;
-  padding: 0 17px
+  padding: 0 16px
 }
 .app.m .pdf small {
   color: var(--sec)
@@ -990,8 +990,8 @@ textarea::placeholder {
   height: 86px;
   margin-top: 12px;
   border-radius: 16px;
-  gap: 14px;
-  padding: 0 17px
+  gap: 16px;
+  padding: 0 16px
 }
 .app.m .cons b {
   font-size: 16px;
@@ -1001,12 +1001,12 @@ textarea::placeholder {
 .app.m .cons u {
   font-size: 14px;
   color: var(--sec);
-  margin-top: 2px
+  margin-top: 4px
 }
 /* PAY: receipt 358, rows 63 apart, label 11 / value 14 */
 .app.m .rr {
   height: auto;
-  padding: 14px 0 13px;
+  padding: 16px 0 12px;
   align-items: flex-start;
   border-bottom: 1px solid var(--hair)
 }
@@ -1018,13 +1018,13 @@ textarea::placeholder {
   font-size: 12px;
   font-weight: 500;
   color: var(--sec);
-  margin-bottom: 1px;
-  line-height: 15px
+  margin-bottom: 0px;
+  line-height: 16px
 }
 .app.m .rr span.v {
   font-size: 14px;
   font-weight: 500;
-  line-height: 19px;
+  line-height: 20px;
   max-width: none;
   white-space: normal
 }
@@ -1342,7 +1342,7 @@ textarea::placeholder {
 .pillc {
   position: absolute;
   height: 50px;
-  padding: 0 57px;
+  padding: 0 56px;
   border-radius: 25px;
   background: var(--violet);
   color: var(--on-violet);
@@ -1402,7 +1402,7 @@ textarea::placeholder {
 .chipb {
   min-width: 100px;
   height: 38px;
-  padding: 0 11px;
+  padding: 0 12px;
   border-radius: 12px;
   background: var(--chip-on);
   border: 1px solid var(--glass-line);
@@ -1469,7 +1469,7 @@ textarea::placeholder {
   border: 1px solid var(--glass-line);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  padding: 22px 22px 0
+  padding: 24px 24px 0
 }
 .ncard small {
   display: block;
@@ -1481,8 +1481,8 @@ textarea::placeholder {
 .ncard .num {
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin-top: 6px;
+  gap: 12px;
+  margin-top: 8px;
   font-size: 24px;
   line-height: 32px;
   letter-spacing: -.01em;
@@ -1509,13 +1509,13 @@ textarea::placeholder {
   color: var(--on-violet)
 }
 .ncard .exp {
-  margin-top: 10px;
+  margin-top: 12px;
   font-size: 12px;
   color: var(--sec)
 }
 .scr[data-s=card].snd .ncard {
   height: 61px;
-  padding: 0 22px;
+  padding: 0 24px;
   display: flex;
   align-items: center
 }
@@ -1568,7 +1568,7 @@ textarea::placeholder {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: 12px;
   font-size: 16px;
   font-weight: 500;
   letter-spacing: -.01em;
@@ -1664,11 +1664,11 @@ textarea::placeholder {
   font-size: 14px;
   line-height: 20px;
   color: var(--sec);
-  margin-top: 6px
+  margin-top: 8px
 }
 #gmW {
   width: 560px;
-  padding: 32px 33px 33px
+  padding: 32px 32px 32px
 }
 #gmW .qr {
   position: absolute;
@@ -1676,7 +1676,7 @@ textarea::placeholder {
   top: 106px;
   width: 150px;
   height: 150px;
-  padding: 10px;
+  padding: 12px;
   border-radius: 20px;
   background: #fff;
   border: 1px solid var(--hair)
@@ -1698,7 +1698,7 @@ textarea::placeholder {
 }
 #gmW .wb {
   margin-left: 178px;
-  margin-top: 18px
+  margin-top: 20px
 }
 .wbtn {
   display: block;
@@ -1736,11 +1736,11 @@ textarea::placeholder {
   background: var(--hair-2)
 }
 #gmW .gcan {
-  margin-top: 51px
+  margin-top: 52px
 }
 #gmF {
   width: 440px;
-  padding: 36px 33px 33px;
+  padding: 36px 32px 32px;
   text-align: center
 }
 #gmF .ck {
@@ -1751,7 +1751,7 @@ textarea::placeholder {
   color: #fff;
   display: grid;
   place-items: center;
-  margin: 0 auto 18px;
+  margin: 0 auto 20px;
   transform: scale(.4);
   transition: transform .6s var(--spring) .1s
 }
@@ -1772,7 +1772,7 @@ textarea::placeholder {
   font-size: 22px
 }
 #gmF p {
-  margin-bottom: 26px
+  margin-bottom: 28px
 }
 #gmF .x {
   position: absolute;
@@ -1807,7 +1807,7 @@ textarea::placeholder {
   bottom: 14px;
   z-index: 90;
   width: 236px;
-  padding: 12px 13px 13px;
+  padding: 12px 12px 12px;
   border-radius: 16px;
   background: var(--modal);
   border: 1px solid var(--glass-line);
@@ -1836,7 +1836,7 @@ body.demo #demo {
   display: flex;
   align-items: center;
   gap: 8px;
-  margin: 7px 0;
+  margin: 8px 0;
   cursor: pointer
 }
 #demo select {
@@ -1846,7 +1846,7 @@ body.demo #demo {
   border: 1px solid var(--glass-line);
   background: var(--field);
   padding: 0 8px;
-  margin: 3px 0 7px;
+  margin: 4px 0 8px;
   font-size: 12px;
   color: var(--ink)
 }
@@ -1863,7 +1863,7 @@ body.demo #demo {
   background: var(--violet);
   color: var(--on-violet);
   font-weight: 600;
-  margin-top: 6px
+  margin-top: 8px
 }
 #demo hr {
   border: 0;
@@ -1893,7 +1893,7 @@ body.demo #demo {
   padding-top: calc(133px + var(--vo, 0px))
 }
 .app.m .scr[data-s=card] {
-  padding-top: calc(50px + var(--vo, 0px));
+  padding-top: calc(52px + var(--vo, 0px));
   overflow-y: auto
 }
 .app.m .slot {
@@ -1901,7 +1901,7 @@ body.demo #demo {
 }
 .app.m .mbadge {
   display: grid;
-  margin-top: 14px;
+  margin-top: 16px;
   min-width: 95px;
   height: 40px;
   font-size: 18px;
@@ -1926,7 +1926,7 @@ body.demo #demo {
   display: none
 }
 .app.m .scr[data-s=woow] .woh {
-  margin-top: 30px;
+  margin-top: 32px;
   font-size: 32px;
   line-height: 36px
 }
@@ -1936,7 +1936,7 @@ body.demo #demo {
   line-height: 26px
 }
 .app.m .scr[data-s=woow] .pillc {
-  margin-top: 26px;
+  margin-top: 28px;
   width: 180px
 }
 .app.m.short .scr[data-s=woow] {
@@ -1951,14 +1951,14 @@ body.demo #demo {
 .app.m .mcol {
   position: static;
   width: 100%;
-  gap: 22px;
-  margin-top: 22px
+  gap: 24px;
+  margin-top: 24px
 }
 .app.m .scr[data-s=msg] .bub {
   width: 100%;
   font-size: 16px;
   line-height: 26px;
-  padding: 18px;
+  padding: 20px;
   min-height: 0;
   border-radius: 18px;
   text-align: left
@@ -1981,31 +1981,31 @@ body.demo #demo {
   text-align: center
 }
 .app.m .scr[data-s=card] .ncard {
-  margin-top: 26px;
+  margin-top: 28px;
   width: 100%;
   height: auto;
-  padding: 16px 16px 18px;
+  padding: 16px 16px 20px;
   border-radius: 18px
 }
 .app.m .scr[data-s=card] .ncard .num {
   font-size: 20px
 }
 .app.m .scr[data-s=card] .pbig {
-  margin-top: 26px;
+  margin-top: 28px;
   width: 100%
 }
 .app.m .scr[data-s=card] .hint {
   display: none
 }
 .app.m .scr[data-s=card] .gh {
-  margin-top: 10px;
+  margin-top: 12px;
   width: 100%;
   height: 50px
 }
 .app.m .scr[data-s=card].snd .ncard {
   display: block;
   height: auto;
-  padding: 15px 16px
+  padding: 16px 16px
 }
 .app.m .scr[data-s=card].snd .ncard .exp {
   line-height: 16px
@@ -2059,7 +2059,7 @@ body.demo #demo {
 /* ── вход и регистрация (10а–10д) ── */
 #gmA {
   width: 480px;
-  padding: 32px 33px 33px;
+  padding: 32px 32px 32px;
   background: var(--modal);
   border: 1px solid var(--glass-line);
   backdrop-filter: blur(30px);
@@ -2088,7 +2088,7 @@ body.demo #demo {
   display: flex;
   gap: 28px;
   height: 44px;
-  margin-bottom: 14px
+  margin-bottom: 16px
 }
 .atabs button {
   font-size: 24px;
@@ -2131,7 +2131,7 @@ body.demo #demo {
   font-size: 14px;
   line-height: 20px;
   color: var(--sec);
-  margin: 0 0 10px
+  margin: 0 0 12px
 }
 .ah b {
   color: var(--ink);
@@ -2141,7 +2141,7 @@ body.demo #demo {
   display: block;
   font-size: 14px;
   color: var(--sec);
-  margin: 12px 0 6px
+  margin: 12px 0 8px
 }
 .af {
   display: block;
@@ -2171,7 +2171,7 @@ body.demo #demo {
   position: relative
 }
 .afw .af {
-  padding-right: 46px
+  padding-right: 48px
 }
 .eye {
   position: absolute;
@@ -2198,7 +2198,7 @@ body.demo #demo {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin: 14px 0 14px;
+  margin: 16px 0 16px;
   font-size: 12px
 }
 .ac {
@@ -2275,10 +2275,10 @@ body.demo #demo {
 }
 .an {
   font-size: 12px;
-  line-height: 19px;
+  line-height: 20px;
   color: var(--sec);
   text-align: center;
-  margin: 14px 0 0
+  margin: 16px 0 0
 }
 .mailp {
   text-align: center
@@ -2291,7 +2291,7 @@ body.demo #demo {
   color: #fff;
   display: grid;
   place-items: center;
-  margin: 14px auto 14px
+  margin: 16px auto 16px
 }
 .mailp .ck2 svg {
   width: 26px;
@@ -2301,10 +2301,10 @@ body.demo #demo {
   font-size: 24px
 }
 .mailp .an {
-  margin-top: 10px
+  margin-top: 12px
 }
 .mailp .ab {
-  margin-top: 18px
+  margin-top: 20px
 }
 #toProf.saved {
   background: var(--glass);
@@ -2510,4 +2510,7 @@ body.demo #demo {
 /* мобилка: подвал с кнопкой. Контент не срезается по линии, а уходит под размытие, которое плавно нарастает книзу (два слоя: слабое и сильное) */
 .app.m .scr:is([data-s="recipient"], [data-s="time"], [data-s="wish"], [data-s="pay"], [data-s="porder"]) {
   padding-bottom: 110px
+}
+.pillc, .pbig, .ab, .gcan {
+  line-height: 24px
 }
