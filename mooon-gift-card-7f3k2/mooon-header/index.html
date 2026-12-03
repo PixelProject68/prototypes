@@ -230,6 +230,13 @@ p.note{color:#888;font-size:14px;line-height:20px;max-width:720px}
 .mm .item .gc-text .gc-new,.big .gc-text .gc-new{top:-.7em}
 .gc-text.sheen .gc-new{-webkit-text-fill-color:#0F0F0F}
 
+/* З (В8): пульс только при первых заходах – 3 цикла и стоп; точка на бургере – пока меню не открывали */
+.gc-new.once,.gc-new.once::after{animation-iteration-count:3}
+.mh.dot.once .bgm::after{animation-iteration-count:3}
+.mh.once .bgm{cursor:pointer}
+.replay{font:600 14px/20px Gilroy,sans-serif;color:#bbb;background:none;border:1px solid rgba(255,255,255,.2);border-radius:16px;padding:4px 12px;margin-left:12px;cursor:pointer}
+.replay:hover{color:#fff}
+
 header.pg{max-width:1440px;margin:0 0 8px}
 header.pg .back{display:inline-block;color:#bbb;text-decoration:none;font-weight:600;margin-bottom:16px}
 header.pg .back:hover{color:#fff}
@@ -352,6 +359,7 @@ h2{color:#fff;font-size:24px;line-height:32px;margin:48px 0 8px}
 <a class="gc-word" href="https://pixelproject68.github.io/prototypes/mooon-gift-card-7f3k2/" aria-label="Подарочные карты mooon">п<span class="moon" aria-hidden="true"><i class="m-face"></i><i class="c-face"></i></span>дарок</a>
 </template>
 <template id="sheen-tpl"><a class="gc-text sheen" href="https://pixelproject68.github.io/prototypes/mooon-gift-card-7f3k2/">подарочные карты</a></template>
+<template id="new8-tpl"><a class="gc-text" href="https://pixelproject68.github.io/prototypes/mooon-gift-card-7f3k2/">подарочные карты<b class="gc-new once">new</b></a></template>
 <template id="new-tpl"><a class="gc-text" href="https://pixelproject68.github.io/prototypes/mooon-gift-card-7f3k2/">подарочные карты<b class="gc-new">new</b></a></template>
 
 <h2>Десктоп, 1440</h2>
@@ -391,14 +399,14 @@ h2{color:#fff;font-size:24px;line-height:32px;margin:48px 0 8px}
 </div>
 
 <script>
-const V=[['bw-tpl','В2. Карта с бантом'],['fan-tpl','В3. Веер карт'],['txt-tpl','В4. Луна в слове «подарок»'],['sheen-tpl','В5. Текст с бликом'],['new-tpl','В6. Текст + new'],['envnew-tpl','В7. Конверт + new']];
+const V=[['bw-tpl','В2. Карта с бантом'],['fan-tpl','В3. Веер карт'],['txt-tpl','В4. Луна в слове «подарок»'],['sheen-tpl','В5. Текст с бликом'],['new-tpl','В6. Текст + new'],['envnew-tpl','В7. Конверт + new'],['new8-tpl','В8. Текст + new, пульс при первом заходе']];
 const sb=document.getElementById('scaleBox'), mh=document.getElementById('moreHeaders'), rowA=document.getElementById('rowA');
 sb.querySelectorAll('[data-badge]').forEach(e=>e.dataset.badge='gc-tpl'); rowA.querySelectorAll('[data-badge]').forEach(e=>e.dataset.badge='gc-tpl');
 rowA.insertAdjacentHTML('beforebegin','<div class="variant-title">В1. Конверт</div>');
 let anchor=rowA;
 V.forEach(([id,t])=>{ const h=document.createElement('div'); h.className='variant-title'; h.textContent=t; mh.appendChild(h);
   const c=sb.cloneNode(true); c.removeAttribute('id'); c.classList.add('sbx'); c.querySelector('#stage').removeAttribute('id'); c.querySelectorAll('[data-badge]').forEach(e=>e.dataset.badge=id); mh.appendChild(c);
-  const r=rowA.cloneNode(true); r.removeAttribute('id'); r.querySelectorAll('[data-badge]').forEach(e=>e.dataset.badge=id); if(id==='new-tpl'||id==='envnew-tpl') r.querySelector('.mh').classList.add('dot');
+  const r=rowA.cloneNode(true); r.removeAttribute('id'); r.querySelectorAll('[data-badge]').forEach(e=>e.dataset.badge=id); if(id==='new-tpl'||id==='envnew-tpl'||id==='new8-tpl') r.querySelector('.mh').classList.add('dot'); if(id==='new8-tpl'){ const mh=r.querySelector('.mh'); mh.classList.add('once'); mh.querySelector('.bgm').addEventListener('click',()=>mh.classList.remove('dot')); }
   const tt=document.createElement('div'); tt.className='variant-title'; tt.textContent=t; anchor.after(tt); tt.after(r); anchor=r; });
 let n=0;
 document.querySelectorAll('[data-badge]').forEach(slot=>{
@@ -406,7 +414,7 @@ document.querySelectorAll('[data-badge]').forEach(slot=>{
   const tpl=document.getElementById(isEnvNew?'gc-tpl':bid);
   const node=tpl.content.cloneNode(true);
   if(isEnvNew){ const b=document.createElement('b'); b.className='gc-new'; b.textContent='new'; slot.classList.add('envnew'); slot._pill=b; }
-  if(bid==='sheen-tpl'||bid==='new-tpl'){ if(slot.classList.contains('gc-slot')) slot.classList.add('txt'); if(slot.classList.contains('gc')){slot.classList.remove('gc');slot.classList.add('txt');} }
+  if(bid==='sheen-tpl'||bid==='new-tpl'||bid==='new8-tpl'){ if(slot.classList.contains('gc-slot')) slot.classList.add('txt'); if(slot.classList.contains('gc')){slot.classList.remove('gc');slot.classList.add('txt');} }
   if(slot.dataset.badge==='txt-tpl'){ if(slot.classList.contains('gc-slot')) slot.classList.add('txt'); if(slot.classList.contains('gc')){slot.classList.remove('gc');slot.classList.add('txt');} }
   // уникальные id для clipPath/градиентов в каждом экземпляре
   n++; node.querySelectorAll('[id]').forEach(el=>{const old=el.id; el.id=old+n;
@@ -415,6 +423,12 @@ document.querySelectorAll('[data-badge]').forEach(slot=>{
 });
 const fit=()=>{document.querySelectorAll('#scaleBox,.sbx').forEach(b=>{const w=b.clientWidth;const s=Math.min(1,w/1440);const st=b.querySelector('.stage');st.style.transform='scale('+s+')';b.style.height=(220*s)+'px'})};
 addEventListener('resize',fit);fit();
+
+document.querySelectorAll('.variant-title').forEach(t=>{ if(!/^(З\.|В8\.)/.test(t.textContent)) return;
+  const b=document.createElement('button'); b.className='replay'; b.type='button'; b.textContent='↻ первый заход';
+  b.onclick=()=>{ document.querySelectorAll('.gc-new.once').forEach(e=>e.replaceWith(e.cloneNode(true)));
+    document.querySelectorAll('.mh.once').forEach(m=>{m.classList.remove('dot'); void m.offsetWidth; m.classList.add('dot');}); };
+  t.appendChild(b); });
 </script>
 </body>
 </html>
