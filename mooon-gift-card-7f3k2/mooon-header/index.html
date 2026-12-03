@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mooon.by – варианты шапки</title>
+<style>
+@font-face{font-family:'Gilroy';font-weight:400;font-display:swap;src:url(fonts/gilroy-400-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Gilroy';font-weight:400;font-display:swap;src:url(fonts/gilroy-400-cyrillic.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Gilroy';font-weight:500;font-display:swap;src:url(fonts/gilroy-500-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Gilroy';font-weight:500;font-display:swap;src:url(fonts/gilroy-500-cyrillic.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Gilroy';font-weight:600;font-display:swap;src:url(fonts/gilroy-600-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Gilroy';font-weight:600;font-display:swap;src:url(fonts/gilroy-600-cyrillic.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Gilroy';font-weight:700;font-display:swap;src:url(fonts/gilroy-700-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Gilroy';font-weight:700;font-display:swap;src:url(fonts/gilroy-700-cyrillic.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+:root{
+  --bg:#0F0F0F; --menu:#303030; --white:#fff;
+  --env:#3B2A86; --env-dark:#24165A; --env-edge:#5A47B8;
+  --lining:#F0508A; --lining-dot:#F77FAA; --seal:#F6EFE0;
+  --mint:#85F4D1; --orange:#F5891F; --blue:#5564F4;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#1a1a1a;color:#fff;font:16px/24px Gilroy,system-ui,sans-serif;padding:32px 16px 64px}
+h2{font-size:20px;line-height:28px;font-weight:700;margin:40px 0 16px;color:#bbb}
+p.note{color:#888;font-size:14px;line-height:20px;max-width:720px}
+
+/* ============ значок: 100×100, как слот mooon KIDS ============ */
+.gc-badge{display:block;width:100px;height:100px}
+.gc-badge svg{width:100%;height:100%;overflow:visible}
+.gc-badge *{transform-box:view-box}
+.gc-env{transform-origin:50px 94px;animation:env 3.6s infinite}
+.gc-disc{transform-origin:50px 54px;animation:disc 3.6s infinite}
+.gc-flap-open{transform-origin:50px 52px;animation:flapOpen 3.6s infinite}
+.gc-flap-closed{transform-origin:50px 52px;animation:flapClosed 3.6s infinite}
+.gc-seal{transform-origin:50px 73px;animation:seal 3.6s infinite}
+.gc-conf{transform-origin:50px 50px;animation:conf 3.6s infinite}
+.gc-conf>*{transform-origin:50px 50px;animation:piece 3.6s infinite}
+
+@keyframes disc{
+  0%,25%{transform:translateY(0) rotate(-8deg)}
+  33.33%{transform:translateY(22px) rotate(0deg);animation-timing-function:linear}
+  76.67%{transform:translateY(22px) rotate(0deg);animation-timing-function:cubic-bezier(.2,.9,.3,1.2)}
+  85%{transform:translateY(-10px) rotate(-14deg)}
+  91.67%{transform:translateY(2px) rotate(-6deg)}
+  100%{transform:translateY(0) rotate(-8deg)}
+}
+@keyframes flapOpen{
+  0%,30%{transform:scaleY(1)}
+  36.67%,75%{transform:scaleY(0)}
+  80%,100%{transform:scaleY(1)}
+}
+@keyframes flapClosed{
+  0%,36.67%{transform:scaleY(0)}
+  43.33%,70%{transform:scaleY(1)}
+  75%,100%{transform:scaleY(0)}
+}
+@keyframes seal{
+  0%,41.67%{transform:scale(0);opacity:0}
+  48.33%{transform:scale(1.25);opacity:1}
+  53.33%,66.67%{transform:scale(1);opacity:1}
+  71.67%,100%{transform:scale(1.5);opacity:0}
+}
+@keyframes env{
+  0%,50%{transform:scale(1) rotate(0)}
+  53.33%{transform:scale(1.04,.94)}
+  58.33%{transform:scale(1)}
+  61.67%{transform:rotate(-4deg)}
+  65%{transform:rotate(4deg)}
+  68.33%,100%{transform:rotate(0) scale(1)}
+}
+@keyframes piece{
+  0%,76.67%{transform:translate(0,0) rotate(0) scale(.4);opacity:0}
+  80%{opacity:1;transform:translate(0,0) rotate(0) scale(1)}
+  100%{transform:translate(var(--dx),var(--dy)) rotate(var(--r)) scale(1);opacity:0}
+}
+@media (prefers-reduced-motion:reduce){
+  .gc-badge *{animation:none!important}
+}
+
+/* ============ шапка (копия прода 1440) ============ */
+.stage{width:1440px;height:220px;position:relative;overflow:hidden;border-radius:8px;transform-origin:0 0}
+.stage .hero{position:absolute;inset:0;background:url(img/hero.jpg) center/cover;opacity:.7}
+.stage .fade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,15,15,0) 0%,#0F0F0F 100%)}
+.hdr{position:absolute;left:0;top:0;width:1440px;height:100px;display:flex;align-items:center;justify-content:space-between;padding:0 65px}
+.hdr .l{display:flex;align-items:center;gap:100px}
+.city{width:130px;height:40px;border:1px solid rgba(255,255,255,.2);border-radius:10px;display:flex;align-items:center;padding:0 14px 0 17px;gap:10px;font-weight:700;position:relative}
+.city:after{content:"";position:absolute;right:14px;top:16px;width:7px;height:7px;border-right:2px solid rgba(255,255,255,.5);border-bottom:2px solid rgba(255,255,255,.5);transform:rotate(45deg)}
+.r{display:flex;align-items:center;gap:55px}
+.menu{display:flex;align-items:center;gap:40px;font-weight:600;position:relative}
+.kids{position:absolute;left:-120px;top:-38px;width:100px;height:100px}
+.menu .gc-slot{width:54px;height:20px;position:relative}
+.menu .gc-slot .gc-badge{position:absolute;left:-15px;top:-40px;width:84px;height:84px}
+.icons{display:flex;gap:10px}
+.icons i{width:38px;height:38px;border-radius:50%;border:1.5px solid rgba(255,255,255,.0);display:block;position:relative}
+.icons i{display:flex;align-items:center;justify-content:center}
+.icons em{position:absolute;left:24px;top:0;width:29px;height:10px;background:#F5891F;border-radius:2px 2px 2px 0;font:700 9px/10px Gilroy,sans-serif;color:#0F0F0F;text-align:center;font-style:normal}
+.icons .bg{position:relative;width:20px;height:12px;display:block}.icons .bg b{position:absolute;height:2px;background:#fff;border-radius:1px}
+.scale{width:100%;overflow:hidden}
+
+/* ============ мобильное меню ============ */
+.mm{width:390px;height:560px;background:var(--menu);border-radius:8px;position:relative;padding:60px 0 0 67px}
+.mm .item{font-size:36px;line-height:36px;font-weight:600;margin-bottom:30px;position:relative}
+.mm .item:before{content:"";position:absolute;left:-33px;top:14px;width:14px;height:14px;border:2px solid rgba(255,255,255,.25);border-radius:50%}
+.mm .item.gc{height:64px}
+.mm .item.gc:before{top:21px}
+.mm .item.gc .gc-badge{width:100px;height:100px;position:relative;top:-32px;left:-18px}
+
+.row{display:flex;gap:32px;flex-wrap:wrap;align-items:flex-start}
+.big{background:var(--bg);border-radius:8px;padding:24px}
+.big .gc-badge{width:300px;height:300px}
+.on-light{background:#E9E6E1}
+
+/* ============ Б: карта с бантом (цикл 18 с = 3 переворота по 6 с) ============ */
+.bw *{transform-box:view-box}
+.bw-card{transform-origin:50px 56px;animation:bwFlip 2.4s infinite}
+.bw-img{animation-duration:7.2s;animation-iteration-count:infinite;animation-timing-function:step-end}
+.bw-img.i1{animation-name:bwI1}.bw-img.i2{animation-name:bwI2}.bw-img.i3{animation-name:bwI3}
+.bw-bow{transform-origin:50px 30px;animation:bwBow 2.4s infinite}
+.bw-spark path,.fan-spark path{transform-origin:center;transform-box:fill-box;opacity:0}
+.bw-spark path{animation:sparkB 2.4s infinite both}.fan-spark path{animation:sparkC 2.4s infinite both}
+.bw-spark>g:nth-child(2) path,.fan-spark>g:nth-child(2) path{animation-delay:.1s}.bw-spark>g:nth-child(3) path,.fan-spark>g:nth-child(3) path{animation-delay:.2s}.fan-spark>g:nth-child(4) path{animation-delay:.3s}
+@keyframes bwFlip{
+  0%,12.5%{transform:translateY(0) scaleX(1)}
+  22.5%{transform:translateY(-5px) scaleX(0);animation-timing-function:cubic-bezier(.2,.9,.3,1.3)}
+  35%{transform:translateY(-2px) scaleX(1.06)}
+  45%,100%{transform:translateY(0) scaleX(1)}
+}
+@keyframes bwI1{0%{opacity:1}7.5%{opacity:0}74.17%{opacity:1}}
+@keyframes bwI2{0%{opacity:0}7.5%{opacity:1}40.83%{opacity:0}}
+@keyframes bwI3{0%{opacity:0}40.83%{opacity:1}74.17%{opacity:0}}
+@keyframes bwBow{
+  0%,15%{transform:rotate(0) scale(1)}
+  25%{transform:translateY(-6px) rotate(-10deg) scale(1.1)}
+  37.5%{transform:translateY(0) rotate(8deg) scale(.96)}
+  47.5%{transform:rotate(-4deg) scale(1.02)}
+  57.5%,100%{transform:rotate(0) scale(1)}
+}
+@keyframes sparkB{
+  0%,27.5%{transform:scale(0) rotate(0);opacity:0}
+  37.5%{transform:scale(1.2) rotate(45deg);opacity:1}
+  59.2%,100%{transform:scale(0) rotate(90deg);opacity:0}
+}
+@keyframes sparkC{
+  0%,32.5%{transform:scale(0) rotate(0);opacity:0}
+  42.5%{transform:scale(1.2) rotate(45deg);opacity:1}
+  65%,100%{transform:scale(0) rotate(90deg);opacity:0}
+}
+/* ============ В: веер карт ============ */
+.fan *{transform-box:view-box}
+.fan-l{transform-origin:50px 100px;animation:fanL 2.4s infinite}
+.fan-r{transform-origin:50px 100px;animation:fanR 2.4s infinite}
+.fan-c{transform-origin:50px 100px;animation:fanC 2.4s infinite}
+@keyframes fanL{
+  0%,12.5%{transform:rotate(-22deg)}
+  27.5%{transform:rotate(0deg);animation-timing-function:cubic-bezier(.2,.9,.3,1.25)}
+  50%{transform:rotate(-32deg)}
+  75%,100%{transform:rotate(-22deg)}
+}
+@keyframes fanR{
+  0%,12.5%{transform:rotate(22deg)}
+  27.5%{transform:rotate(0deg);animation-timing-function:cubic-bezier(.2,.9,.3,1.25)}
+  50%{transform:rotate(32deg)}
+  75%,100%{transform:rotate(22deg)}
+}
+@keyframes fanC{
+  0%,12.5%{transform:translateY(0) scale(1)}
+  27.5%{transform:translateY(3px) scale(.96);animation-timing-function:cubic-bezier(.2,.9,.3,1.25)}
+  50%{transform:translateY(-7px) scale(1.06)}
+  75%,100%{transform:translateY(0) scale(1)}
+}
+@media (prefers-reduced-motion:reduce){.bw *,.fan *{animation:none!important}.bw-img.i2,.bw-img.i3{opacity:0}}
+.variant-title{font-size:16px;line-height:24px;font-weight:700;color:#ddd;margin:24px 0 8px}
+
+/* ============ Г: шрифтом – «п●дарок», луна из логотипа mooon ============ */
+.gc-word{font-weight:600;color:#fff;text-decoration:none;white-space:nowrap;display:inline-flex;align-items:baseline}
+.gc-word .moon{position:relative;display:inline-block;width:.56em;height:.56em;margin:0 .035em;animation:moonFlip 2.4s infinite}
+.gc-word .moon i{position:absolute;inset:0;border-radius:50%}
+.gc-word .m-face{background:#fff;animation:mFace 2.4s infinite step-end}
+.gc-word .c-face{background:url(img/card-160.webp) center/cover;box-shadow:0 0 0 .04em rgba(255,255,255,.35),0 .1em .3em rgba(0,0,0,.35);opacity:0;animation:cFace 2.4s infinite step-end}
+@keyframes moonFlip{
+  0%,12.5%{transform:translateY(0) scale(1,1)}
+  20%{transform:translateY(-.2em) scale(0,1.3);animation-timing-function:cubic-bezier(.2,.9,.3,1.25)}
+  30%{transform:translateY(-.58em) scale(1.65,1.65)}
+  37.5%,62.5%{transform:translateY(-.5em) scale(1.5,1.5)}
+  70%{transform:translateY(-.2em) scale(0,1.3);animation-timing-function:cubic-bezier(.2,.9,.3,1.25)}
+  80%{transform:translateY(0) scale(1.08,1.08)}
+  87.5%,100%{transform:translateY(0) scale(1,1)}
+}
+@keyframes mFace{0%{opacity:1}20%{opacity:0}70%{opacity:1}}
+@keyframes cFace{0%{opacity:0}20%{opacity:1}70%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.gc-word .moon,.gc-word i{animation:none!important}}
+.menu .gc-slot.txt{width:auto;height:20px;display:flex;align-items:center}
+.mm .item.txt{height:36px}
+.big .gc-word{font-size:64px;line-height:300px;display:flex;justify-content:center;width:300px}
+.on-light .gc-word{color:#0F0F0F}.on-light .gc-word .m-face{background:#0F0F0F}
+.mm .item.txt:before{top:14px}
+
+/* ============ Д: текст с бликом, Е: текст + new, Ж: конверт + new ============ */
+.gc-text{position:relative;display:inline-block;color:#fff;font-weight:600;text-decoration:none;white-space:nowrap}
+.gc-text.sheen{background:linear-gradient(100deg,#fff 0%,#fff 40%,#FFB36B 46%,#F0508A 50%,#9B85FF 54%,#fff 60%,#fff 100%);background-size:300% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 2.4s infinite}
+@keyframes sheen{0%,12%{background-position:100% 0}62%,100%{background-position:0% 0}}
+.gc-new{position:absolute;left:calc(100% + 4px);top:-12px;height:16px;padding:0 8px;border-radius:8px;background:#F5891F;color:#0F0F0F;font:700 12px/16px Gilroy,sans-serif;letter-spacing:0;animation:newPulse 1.6s infinite}
+.gc-new::after{content:"";position:absolute;inset:0;border-radius:8px;box-shadow:0 0 0 0 rgba(245,137,31,.6);animation:newRing 1.6s infinite}
+@keyframes newPulse{0%,100%{transform:scale(1)}12%{transform:scale(1.12)}24%{transform:scale(1)}}
+@keyframes newRing{0%{box-shadow:0 0 0 0 rgba(245,137,31,.65)}70%,100%{box-shadow:0 0 0 8px rgba(245,137,31,0)}}
+.mm .item .gc-new{top:-8px}
+.menu .gc-slot.envnew .gc-new{left:auto;right:-20px;top:-24px}
+.mm .item.gc.envnew .gc-new{left:72px;top:20px}
+@media (prefers-reduced-motion:reduce){.gc-text.sheen{animation:none;background:none;color:#fff}.gc-new,.gc-new::after{animation:none}}
+/* мобильная шапка (390) с точкой «новое» на бургере */
+.mh{width:390px;height:70px;background:#0F0F0F;border-radius:8px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;margin-bottom:16px}
+.mh .l{display:flex;align-items:center;gap:19px}
+.mh .mcity{height:30px;padding:0 8px;border:1px solid rgba(255,255,255,.2);border-radius:10px;display:flex;align-items:center;gap:5px;font-weight:600;font-size:14px;line-height:20px}
+.mh .ic{display:flex;gap:10px}
+.mh .ic i{width:32px;height:32px;display:flex;align-items:center;justify-content:center;position:relative}
+.mh .bg{position:relative;width:20px;height:12px;display:block}.mh .bg b{position:absolute;height:2px;background:#fff;border-radius:1px}
+.mh.dot .bgm::after{content:"";position:absolute;right:2px;top:4px;width:8px;height:8px;border-radius:50%;background:#F5891F;animation:newRing 1.6s infinite}
+.mcol{display:flex;flex-direction:column}
+
+.mm .item.txt .gc-text{white-space:normal;max-width:280px}
+.mm .item.txt{height:auto}
+.big:has(.gc-text){display:flex;align-items:center;justify-content:center;width:348px;height:348px}
+.big .gc-text{font-size:32px;line-height:36px;white-space:normal;text-align:center;max-width:260px}
+.big .gc-text .gc-new{top:-14px}
+.on-light .gc-text{color:#0F0F0F}
+.on-light .gc-text.sheen{background-image:linear-gradient(100deg,#0F0F0F 0%,#0F0F0F 40%,#F5891F 46%,#E0306E 50%,#5B3FD9 54%,#0F0F0F 60%,#0F0F0F 100%)}
+
+/* метка в строке за последним словом, надстрочно */
+.gc-text .gc-new{position:relative;left:auto;top:-.55em;display:inline-block;vertical-align:baseline;margin-left:4px;transform-origin:50% 50%}
+.mm .item .gc-text .gc-new,.big .gc-text .gc-new{top:-.7em}
+.gc-text.sheen .gc-new{-webkit-text-fill-color:#0F0F0F}
+
+header.pg{max-width:1440px;margin:0 0 8px}
+header.pg .back{display:inline-block;color:#bbb;text-decoration:none;font-weight:600;margin-bottom:16px}
+header.pg .back:hover{color:#fff}
+header.pg h1{font-size:32px;line-height:40px;font-weight:700;margin:0 0 8px}
+header.pg p{color:#999;margin:0}
+h2{color:#fff;font-size:24px;line-height:32px;margin:48px 0 8px}
+.variant-title{font-size:18px;line-height:24px;color:#fff;margin:32px 0 12px}
+.row{gap:24px}
+@media (max-width:760px){body{padding:24px 16px 48px}header.pg h1{font-size:24px;line-height:32px}.mh,.mm{width:100%;max-width:390px}}
+</style>
+</head>
+<body>
+<header class="pg"><a class="back" href="../" aria-label="К прототипу подарочной карты">&larr; прототип</a><h1>Шапка mooon.by: вход в подарочные карты</h1><p>Варианты на месте «пространств». «Пространства» – в бургере.</p></header>
+
+<!-- символ значка: используется везде через <use> нельзя (анимация), поэтому шаблон в JS ниже -->
+<template id="gc-tpl">
+<a class="gc-badge" href="https://pixelproject68.github.io/prototypes/mooon-gift-card-7f3k2/" aria-label="Подарочные карты mooon">
+<svg viewBox="0 0 100 100" aria-hidden="true">
+  <defs>
+    <clipPath id="discClip"><circle cx="50" cy="54" r="19"/></clipPath>
+    <clipPath id="envClip"><rect x="0" y="0" width="100" height="93"/></clipPath>
+    <linearGradient id="envG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4A37A6"/><stop offset="1" stop-color="#2E1F74"/></linearGradient>
+    <linearGradient id="flapG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5440B8"/><stop offset="1" stop-color="#3B2A86"/></linearGradient>
+    <pattern id="moons" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1" fill="#F77FAA"/></pattern>
+  </defs>
+  <g class="gc-env">
+    <!-- задник конверта -->
+    <path d="M20 52h60a2 2 0 0 1 2 2v34a6 6 0 0 1-6 6H24a6 6 0 0 1-6-6V54a2 2 0 0 1 2-2z" fill="#24165A"/>
+    <!-- открытый клапан: изнанка, розовая подкладка -->
+    <g class="gc-flap-open">
+      <path d="M18 52 L50 27 Q51.5 26 53 27 L82 52 Z" fill="#F0508A"/>
+      <path d="M18 52 L50 27 Q51.5 26 53 27 L82 52 Z" fill="url(#moons)" opacity=".6"/>
+    </g>
+    <!-- конфетти: за картой, вылетают из-за неё -->
+    <g class="gc-conf">
+      <rect x="48.5" y="46" width="3" height="6" rx=".8" fill="#85F4D1" style="--dx:-30px;--dy:-30px;--r:-200deg"/>
+      <rect x="48.5" y="46" width="3" height="6" rx=".8" fill="#F5891F" style="--dx:28px;--dy:-34px;--r:240deg"/>
+      <circle cx="50" cy="49" r="2" fill="#F6EFE0" style="--dx:-38px;--dy:-6px;--r:0deg"/>
+      <circle cx="50" cy="49" r="2" fill="#5564F4" style="--dx:36px;--dy:-10px;--r:0deg"/>
+      <rect x="48.5" y="46" width="3" height="6" rx=".8" fill="#F0508A" style="--dx:-12px;--dy:-44px;--r:160deg"/>
+      <path d="M47 47a3.2 3.2 0 1 0 5 3.6 2.6 2.6 0 1 1-5-3.6z" fill="#F6EFE0" style="--dx:14px;--dy:-46px;--r:120deg"/>
+    </g>
+    <!-- карта-диск -->
+    <g clip-path="url(#envClip)"><g class="gc-disc">
+      <circle cx="50" cy="55.5" r="19" fill="#000" opacity=".25"/>
+      <image href="img/card-160.webp" x="31" y="35" width="38" height="38" clip-path="url(#discClip)"/>
+      <circle cx="50" cy="54" r="18.6" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width=".8"/>
+    </g></g>
+    <!-- карман: перед конверта с V-вырезом -->
+    <path d="M18 52 L50 76 L82 52 V88 a6 6 0 0 1-6 6 H24 a6 6 0 0 1-6-6 Z" fill="url(#envG)"/>
+    <path d="M18 88 L44 70 M82 88 L56 70" stroke="#1E1250" stroke-opacity=".55" stroke-width="1"/>
+    <path d="M18 52 L50 76 L82 52" fill="none" stroke="#6E5BD0" stroke-opacity=".7" stroke-width=".8"/>
+    <!-- закрытый клапан с печатью -->
+    <g class="gc-flap-closed">
+      <path d="M18 52 H82 L53 76.5 Q50 79 47 76.5 Z" fill="url(#flapG)"/>
+      <path d="M18 52 H82" stroke="#7C68E0" stroke-opacity=".6" stroke-width=".8"/>
+    </g>
+    <g class="gc-seal">
+      <circle cx="50" cy="74.5" r="7.5" fill="#0F052D" opacity=".35"/>
+      <circle cx="50" cy="73" r="7.5" fill="#F6EFE0"/>
+      <circle cx="50" cy="73" r="7" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width=".5"/>
+    </g>
+  </g>
+</svg>
+</a>
+</template>
+
+<template id="bw-tpl">
+<a class="gc-badge bw" href="https://pixelproject68.github.io/prototypes/mooon-gift-card-7f3k2/" aria-label="Подарочные карты mooon">
+<svg viewBox="0 0 100 100" aria-hidden="true">
+  <defs>
+    <clipPath id="bwClip"><circle cx="50" cy="58" r="28"/></clipPath>
+    <linearGradient id="bowG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6A55D6"/><stop offset="1" stop-color="#3B2A86"/></linearGradient>
+  </defs>
+  <g class="bw-card">
+    <circle cx="50" cy="60" r="28" fill="#000" opacity=".3"/>
+    <g clip-path="url(#bwClip)">
+      <image class="bw-img i1" href="img/card-160.webp" x="22" y="30" width="56" height="56"/>
+      <image class="bw-img i2" href="img/card-orange-150.png" x="22" y="30" width="56" height="56"/>
+      <image class="bw-img i3" href="img/card-violet-150.png" x="22" y="30" width="56" height="56"/>
+    </g>
+    <circle cx="50" cy="58" r="27.6" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width=".8"/>
+  </g>
+  <g class="bw-spark">
+    <g transform="translate(20 34) scale(1.1)"><path d="M0 -4C.5-.5 .5-.5 4 0C.5 .5 .5 .5 0 4C-.5 .5-.5 .5-4 0C-.5-.5-.5-.5 0-4Z" fill="#F6EFE0"/></g>
+    <g transform="translate(82 40) scale(.8)"><path d="M0 -4C.5-.5 .5-.5 4 0C.5 .5 .5 .5 0 4C-.5 .5-.5 .5-4 0C-.5-.5-.5-.5 0-4Z" fill="#85F4D1"/></g>
+    <g transform="translate(78 82) scale(.9)"><path d="M0 -4C.5-.5 .5-.5 4 0C.5 .5 .5 .5 0 4C-.5 .5-.5 .5-4 0C-.5-.5-.5-.5 0-4Z" fill="#F5891F"/></g>
+  </g>
+  <g class="bw-bow">
+    <path d="M50 31 C44 22 32 19 33 28 C34 35 44 34 50 31Z" fill="url(#bowG)"/>
+    <path d="M50 31 C56 22 68 19 67 28 C66 35 56 34 50 31Z" fill="url(#bowG)"/>
+    <path d="M48.5 32 L42 44 L45.5 42.5 L46.5 46 L50.5 33Z" fill="#3B2A86"/>
+    <path d="M51.5 32 L58 44 L54.5 42.5 L53.5 46 L49.5 33Z" fill="#2E1F74"/>
+    <path d="M38 25.5 C40 23.5 44 24.5 46 27" stroke="#9A88F0" stroke-opacity=".7" stroke-width="1" stroke-linecap="round" fill="none"/>
+    <circle cx="50" cy="31" r="3.6" fill="#F6EFE0"/>
+  </g>
+</svg>
+</a>
+</template>
+
+<template id="fan-tpl">
+<a class="gc-badge fan" href="https://pixelproject68.github.io/prototypes/mooon-gift-card-7f3k2/" aria-label="Подарочные карты mooon">
+<svg viewBox="0 0 100 100" aria-hidden="true">
+  <defs>
+    <clipPath id="fc1"><circle cx="50" cy="52" r="20"/></clipPath>
+  </defs>
+  <g class="fan-spark">
+    <g transform="translate(16 30) scale(1)"><path d="M0 -4C.5-.5 .5-.5 4 0C.5 .5 .5 .5 0 4C-.5 .5-.5 .5-4 0C-.5-.5-.5-.5 0-4Z" fill="#F6EFE0"/></g>
+    <g transform="translate(86 34) scale(.8)"><path d="M0 -4C.5-.5 .5-.5 4 0C.5 .5 .5 .5 0 4C-.5 .5-.5 .5-4 0C-.5-.5-.5-.5 0-4Z" fill="#85F4D1"/></g>
+    <g transform="translate(50 18) scale(.9)"><path d="M0 -4C.5-.5 .5-.5 4 0C.5 .5 .5 .5 0 4C-.5 .5-.5 .5-4 0C-.5-.5-.5-.5 0-4Z" fill="#F5891F"/></g>
+    <g transform="translate(88 70) scale(.7)"><path d="M0 -4C.5-.5 .5-.5 4 0C.5 .5 .5 .5 0 4C-.5 .5-.5 .5-4 0C-.5-.5-.5-.5 0-4Z" fill="#F0508A"/></g>
+  </g>
+  <g class="fan-l"><circle cx="50" cy="53.5" r="20" fill="#000" opacity=".3"/><g clip-path="url(#fc1)"><image href="img/card-orange-150.png" x="30" y="32" width="40" height="40"/></g><circle cx="50" cy="52" r="19.6" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width=".8"/></g>
+  <g class="fan-r"><circle cx="50" cy="53.5" r="20" fill="#000" opacity=".3"/><g clip-path="url(#fc1)"><image href="img/card-violet-150.png" x="30" y="32" width="40" height="40"/></g><circle cx="50" cy="52" r="19.6" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width=".8"/></g>
+  <g class="fan-c"><circle cx="50" cy="54" r="20" fill="#000" opacity=".35"/><g clip-path="url(#fc1)"><image href="img/card-160.webp" x="30" y="32" width="40" height="40"/></g><circle cx="50" cy="52" r="19.6" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width=".8"/></g>
+</svg>
+</a>
+</template>
+<template id="txt-tpl">
+<a class="gc-word" href="https://pixelproject68.github.io/prototypes/mooon-gift-card-7f3k2/" aria-label="Подарочные карты mooon">п<span class="moon" aria-hidden="true"><i class="m-face"></i><i class="c-face"></i></span>дарок</a>
+</template>
+<template id="sheen-tpl"><a class="gc-text sheen" href="https://pixelproject68.github.io/prototypes/mooon-gift-card-7f3k2/">подарочные карты</a></template>
+<template id="new-tpl"><a class="gc-text" href="https://pixelproject68.github.io/prototypes/mooon-gift-card-7f3k2/">подарочные карты<b class="gc-new">new</b></a></template>
+
+<h2>Десктоп, 1440</h2>
+<div class="variant-title">В1. Конверт</div>
+<div class="scale" id="scaleBox">
+<div class="stage" id="stage">
+  <div class="hero"></div><div class="fade"></div>
+  <div class="hdr">
+    <div class="l">
+      <svg width="140" height="26" viewBox="0 0 140 26" fill="#fff"><path d="M77.6 25.93a12.96 12.96 0 1 0 0-25.93 12.96 12.96 0 0 0 0 25.93Z"/><path d="M38.14 12.98C38.14 5.34 43.82 0 51.06 0s12.92 5.34 12.92 12.98-5.68 12.98-12.92 12.98-12.92-5.34-12.92-12.98Zm20.85 0c0-5.04-3.59-8.39-7.93-8.39s-7.93 3.35-7.93 8.39 3.59 8.39 7.93 8.39 7.93-3.35 7.93-8.39ZM91.17 12.98C91.17 5.34 96.85 0 104.09 0s12.92 5.34 12.92 12.98-5.68 12.98-12.92 12.98-12.92-5.34-12.92-12.98Zm20.85 0c0-5.04-3.59-8.39-7.93-8.39s-7.93 3.35-7.93 8.39 3.59 8.39 7.93 8.39 7.93-3.35 7.93-8.39ZM130.74 0c-3.23 0-5.96 1.28-7.71 3.9h-.1V.5h-4.99v24.96h4.99V11.76c0-4.94 2.64-7.37 6.19-7.37 3.74 0 5.9 1.99 5.9 6.93v14.13H140V10.4C140 3.06 136.2 0 130.74 0ZM28.26 0c-3.56 0-6.36 1.26-8.18 4.28H20C17.91 1.13 15.88 0 12.37 0 9.49 0 6.5 1.35 5.06 3.81H5V.5H0v24.96h4.99V11.13c0-4.49 2.19-6.74 5.54-6.74s5.53 1.96 5.53 6.45v14.62h4.99V11.35c0-4.49 2.19-6.96 5.59-6.96 3.35 0 5.41 1.96 5.41 6.45v14.62h4.99V10.13C37.05 3.3 33.31 0 28.26 0Z"/></svg>
+      <div class="city"><svg width="12" height="15" viewBox="0 0 12 15"><path fill="#5564F4" d="M6 0C2.7 0 0 2.6 0 5.9c0 1.3.4 2.5 1 3.5C1.3 9.8 5.6 14.9 5.7 14.9c.2.1.5.1.6 0 .1-.1 4.4-5.1 4.7-5.5.6-1 1-2.2 1-3.5C12 2.6 9.3 0 6 0Zm0 8.1a2.3 2.3 0 1 1 0-4.6 2.3 2.3 0 0 1 0 4.6Z"/></svg>Минск</div>
+    </div>
+    <div class="r">
+      <div class="menu">
+        <img class="kids" src="img/mooon-kids.png" alt="mooon KIDS">
+        <span>афиша</span><span>mooon+</span>
+        <span class="gc-slot" data-badge></span>
+      </div>
+      <div class="icons"><i><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M17.5801 11.2686C17.5801 14.7425 14.764 17.5586 11.2901 17.5586C7.81615 17.5586 5 14.7425 5 11.2686C5 7.79467 7.81615 4.97852 11.2901 4.97852C14.764 4.97852 17.5801 7.79467 17.5801 11.2686ZM16.1145 18.011C14.7555 18.9852 13.0897 19.5586 11.2901 19.5586C6.71158 19.5586 3 15.847 3 11.2686C3 6.6901 6.71158 2.97852 11.2901 2.97852C15.8685 2.97852 19.5801 6.6901 19.5801 11.2686C19.5801 13.3261 18.8306 15.2085 17.5896 16.6577L20.2111 19.2792C20.6017 19.6697 20.6017 20.3029 20.2111 20.6934C19.8206 21.0839 19.1874 21.0839 18.7969 20.6934L16.1145 18.011Z" fill="white"/></svg></i><i><svg width="20" height="18" viewBox="0 0 20 18" fill="none"><path d="M8 16.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0ZM20 16.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0Z" fill="#fff"/><path fill-rule="evenodd" clip-rule="evenodd" d="M2.56409 2.03127H1.01734C0.456424 2.03127 0.00170898 1.57655 0.00170898 1.01563C0.00170898 0.454715 0.456424 0 1.01734 0H3.22653C3.3475 0 3.46352 0.0211475 3.57111 0.059947C3.86788 0.148689 4.12047 0.371577 4.23489 0.684906L4.92646 2.57867C5.14492 2.49779 5.38292 2.45314 5.63457 2.45314H17.969C19.0909 2.45314 20.0003 3.36257 20.0003 4.48441V9.85119C20.0003 10.8538 19.2688 11.7064 18.2779 11.8588L8.44508 13.3716C7.48711 13.519 6.55847 12.969 6.22724 12.0581L4.23917 6.59091C4.21783 6.55048 4.19896 6.50812 4.18284 6.46398L2.56409 2.03127ZM17.969 4.48441H5.63457L8.13622 11.3639L17.969 9.85119V4.48441Z" fill="#fff"/></svg></i><i class="u"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 6a3.75 3.75 0 1 0 0 7.5A3.75 3.75 0 0 0 12 6Zm0 6a2.25 2.25 0 1 1 0-4.5 2.25 2.25 0 0 1 0 4.5Z" fill="#fff"/><path fill-rule="evenodd" clip-rule="evenodd" d="M12 1.5a10.5 10.5 0 1 0 0 21 10.5 10.5 0 0 0 0-21ZM7.5 19.78v-1.03a2.25 2.25 0 0 1 2.25-2.25h4.5a2.25 2.25 0 0 1 2.25 2.25v1.03a8.95 8.95 0 0 1-9 0Zm10.49-1.09A3.76 3.76 0 0 0 14.25 15h-4.5a3.76 3.76 0 0 0-3.74 3.69 9 9 0 1 1 11.98 0Z" fill="#fff"/></svg><em>Войти</em></i><i><span class="bg"><b style="left:0;top:0;width:5px"></b><b style="left:8px;top:0;width:12px"></b><b style="left:0;top:5px;width:20px"></b><b style="left:8px;top:10px;width:12px"></b></span></i></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<div id="moreHeaders"></div>
+<h2>Мобилка, 390: шапка и меню</h2>
+<div class="row" id="rowA">
+  <div class="mcol"><div class="mh"><div class="l"><svg width="90" height="17" viewBox="0 0 140 26" fill="#fff"><circle cx="77.6" cy="12.96" r="12.96"/><path d="M38.14 12.98C38.14 5.34 43.82 0 51.06 0s12.92 5.34 12.92 12.98-5.68 12.98-12.92 12.98-12.92-5.34-12.92-12.98Zm20.85 0c0-5.04-3.59-8.39-7.93-8.39s-7.93 3.35-7.93 8.39 3.59 8.39 7.93 8.39 7.93-3.35 7.93-8.39ZM91.17 12.98C91.17 5.34 96.85 0 104.09 0s12.92 5.34 12.92 12.98-5.68 12.98-12.92 12.98-12.92-5.34-12.92-12.98Zm20.85 0c0-5.04-3.59-8.39-7.93-8.39s-7.93 3.35-7.93 8.39 3.59 8.39 7.93 8.39 7.93-3.35 7.93-8.39ZM130.74 0c-3.23 0-5.96 1.28-7.71 3.9h-.1V.5h-4.99v24.96h4.99V11.76c0-4.94 2.64-7.37 6.19-7.37 3.74 0 5.9 1.99 5.9 6.93v14.13H140V10.4C140 3.06 136.2 0 130.74 0ZM28.26 0c-3.56 0-6.36 1.26-8.18 4.28H20C17.91 1.13 15.88 0 12.37 0 9.49 0 6.5 1.35 5.06 3.81H5V.5H0v24.96h4.99V11.13c0-4.49 2.19-6.74 5.54-6.74s5.53 1.96 5.53 6.45v14.62h4.99V11.35c0-4.49 2.19-6.96 5.59-6.96 3.35 0 5.41 1.96 5.41 6.45v14.62h4.99V10.13C37.05 3.3 33.31 0 28.26 0Z"/></svg><span class="mcity"><svg width="8" height="10" viewBox="0 0 12 15"><path fill="#5564F4" d="M6 0C2.7 0 0 2.6 0 5.9c0 1.3.4 2.5 1 3.5C1.3 9.8 5.6 14.9 5.7 14.9c.2.1.5.1.6 0 .1-.1 4.4-5.1 4.7-5.5.6-1 1-2.2 1-3.5C12 2.6 9.3 0 6 0Zm0 8.1a2.3 2.3 0 1 1 0-4.6 2.3 2.3 0 0 1 0 4.6Z"/></svg>Минск</span></div><div class="ic"><i><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="11.3" cy="11.3" r="7.3" stroke="#fff" stroke-width="2"/><path d="M17 17l3.5 3.5" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></i><i><svg width="20" height="18" viewBox="0 0 20 18" fill="none"><path d="M1 1h2.2l3 9.3 11.8-1.8V3.5H5" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><circle cx="6.5" cy="16.5" r="1.5" fill="#fff"/><circle cx="18.5" cy="16.5" r="1.5" fill="#fff"/></svg></i><i class="bgm"><span class="bg"><b style="left:0;top:0;width:5px"></b><b style="left:8px;top:0;width:12px"></b><b style="left:0;top:5px;width:20px"></b><b style="left:8px;top:10px;width:12px"></b></span></i></div></div>
+  <div class="mm">
+    <div class="item">афиша</div>
+    <div class="item">mooon+</div>
+    <div class="item">mooon KIDS</div>
+    <div class="item gc" data-badge></div>
+    <div class="item">пространства</div>
+  </div>
+  </div>
+</div>
+
+<script>
+const V=[['bw-tpl','В2. Карта с бантом'],['fan-tpl','В3. Веер карт'],['txt-tpl','В4. Луна в слове «подарок»'],['sheen-tpl','В5. Текст с бликом'],['new-tpl','В6. Текст + new'],['envnew-tpl','В7. Конверт + new']];
+const sb=document.getElementById('scaleBox'), mh=document.getElementById('moreHeaders'), rowA=document.getElementById('rowA');
+sb.querySelectorAll('[data-badge]').forEach(e=>e.dataset.badge='gc-tpl'); rowA.querySelectorAll('[data-badge]').forEach(e=>e.dataset.badge='gc-tpl');
+rowA.insertAdjacentHTML('beforebegin','<div class="variant-title">В1. Конверт</div>');
+let anchor=rowA;
+V.forEach(([id,t])=>{ const h=document.createElement('div'); h.className='variant-title'; h.textContent=t; mh.appendChild(h);
+  const c=sb.cloneNode(true); c.removeAttribute('id'); c.classList.add('sbx'); c.querySelector('#stage').removeAttribute('id'); c.querySelectorAll('[data-badge]').forEach(e=>e.dataset.badge=id); mh.appendChild(c);
+  const r=rowA.cloneNode(true); r.removeAttribute('id'); r.querySelectorAll('[data-badge]').forEach(e=>e.dataset.badge=id); if(id==='new-tpl'||id==='envnew-tpl') r.querySelector('.mh').classList.add('dot');
+  const tt=document.createElement('div'); tt.className='variant-title'; tt.textContent=t; anchor.after(tt); tt.after(r); anchor=r; });
+let n=0;
+document.querySelectorAll('[data-badge]').forEach(slot=>{
+  const bid=slot.dataset.badge||'gc-tpl'; const isEnvNew=bid==='envnew-tpl';
+  const tpl=document.getElementById(isEnvNew?'gc-tpl':bid);
+  const node=tpl.content.cloneNode(true);
+  if(isEnvNew){ const b=document.createElement('b'); b.className='gc-new'; b.textContent='new'; slot.classList.add('envnew'); slot._pill=b; }
+  if(bid==='sheen-tpl'||bid==='new-tpl'){ if(slot.classList.contains('gc-slot')) slot.classList.add('txt'); if(slot.classList.contains('gc')){slot.classList.remove('gc');slot.classList.add('txt');} }
+  if(slot.dataset.badge==='txt-tpl'){ if(slot.classList.contains('gc-slot')) slot.classList.add('txt'); if(slot.classList.contains('gc')){slot.classList.remove('gc');slot.classList.add('txt');} }
+  // уникальные id для clipPath/градиентов в каждом экземпляре
+  n++; node.querySelectorAll('[id]').forEach(el=>{const old=el.id; el.id=old+n;
+    node.querySelectorAll('*').forEach(x=>{for(const a of ['clip-path','fill']){const v=x.getAttribute(a); if(v&&v.includes('#'+old+')')) x.setAttribute(a,v.replace('#'+old+')','#'+old+n+')'));}});});
+  slot.appendChild(node); if(slot._pill) slot.appendChild(slot._pill);
+});
+const fit=()=>{document.querySelectorAll('#scaleBox,.sbx').forEach(b=>{const w=b.clientWidth;const s=Math.min(1,w/1440);const st=b.querySelector('.stage');st.style.transform='scale('+s+')';b.style.height=(220*s)+'px'})};
+addEventListener('resize',fit);fit();
+</script>
+</body>
+</html>
