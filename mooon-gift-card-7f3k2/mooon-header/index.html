@@ -237,6 +237,79 @@ p.note{color:#888;font-size:14px;line-height:20px;max-width:720px}
 .replay{font:600 14px/20px Gilroy,sans-serif;color:#bbb;background:none;border:1px solid rgba(255,255,255,.2);border-radius:16px;padding:4px 12px;margin-left:12px;cursor:pointer}
 .replay:hover{color:#fff}
 
+/* И (В9): гибрид – конверт + new (как В7) раскрывается, диск выходит и разворачивается в веер (как В3), конверт уходит; цикл 4,8 с */
+.hyb *{transform-box:view-box}
+.hyb .h-leave{transform-origin:50px 94px;animation:hLeave 4.8s infinite}
+.hyb .h-wig{transform-origin:50px 94px;animation:hWig 4.8s infinite}
+.hyb .h-fo{transform-origin:50px 52px;animation:hFlapOpen 4.8s infinite}
+.hyb .h-fc{transform-origin:50px 52px;animation:hFlapClosed 4.8s infinite}
+.hyb .h-seal{transform-origin:50px 73px;animation:hSeal 4.8s infinite}
+.hyb .h-disc{transform-origin:50px 52px;animation:hDisc 4.8s infinite}
+.hyb .h-l{transform-origin:50px 100px;animation:hL 4.8s infinite}
+.hyb .h-r{transform-origin:50px 100px;animation:hR 4.8s infinite}
+.hyb .h-spark path{transform-origin:center;transform-box:fill-box;opacity:0;animation:hSpark 4.8s infinite both}
+.hyb .h-spark>g:nth-child(2) path{animation-delay:.08s}.hyb .h-spark>g:nth-child(3) path{animation-delay:.16s}.hyb .h-spark>g:nth-child(4) path{animation-delay:.24s}
+@keyframes hSeal{
+  0%,12.5%{transform:scale(1);opacity:1}
+  17.5%{transform:scale(1.5);opacity:0}
+  17.6%,92%{transform:scale(0);opacity:0}
+  96%{transform:scale(1.25);opacity:1}
+  100%{transform:scale(1);opacity:1}
+}
+@keyframes hWig{
+  0%,12.5%{transform:scale(1) rotate(0)}
+  14.5%{transform:scale(1.04,.94)}
+  17%{transform:scale(1) rotate(-3deg)}
+  19.5%{transform:rotate(3deg)}
+  22%,92%{transform:rotate(0) scale(1)}
+  95%{transform:scale(1.03,.96)}
+  100%{transform:scale(1)}
+}
+@keyframes hFlapClosed{
+  0%,15%{transform:scaleY(1)}
+  20%,91%{transform:scaleY(0)}
+  95%,100%{transform:scaleY(1)}
+}
+@keyframes hFlapOpen{
+  0%,19%{transform:scaleY(0)}
+  25%,88%{transform:scaleY(1)}
+  92%,100%{transform:scaleY(0)}
+}
+@keyframes hDisc{
+  0%,22%{transform:translateY(24px) scale(.95)}
+  33%{transform:translateY(-7px) scale(1.07);animation-timing-function:cubic-bezier(.3,.6,.4,1)}
+  39%,82%{transform:translateY(0) scale(1)}
+  85%{transform:translateY(-4px) scale(1.02);animation-timing-function:cubic-bezier(.5,0,.8,.4)}
+  91%,100%{transform:translateY(24px) scale(.95)}
+}
+@keyframes hLeave{
+  0%,31%{transform:translateY(0) scale(1);opacity:1;animation-timing-function:cubic-bezier(.5,0,.9,.6)}
+  41%,79%{transform:translateY(26px) scale(.9);opacity:0;animation-timing-function:cubic-bezier(.2,.8,.3,1.1)}
+  86%,100%{transform:translateY(0) scale(1);opacity:1}
+}
+@keyframes hL{
+  0%,39.9%{transform:rotate(0);opacity:0}
+  40%{transform:rotate(0);opacity:1;animation-timing-function:cubic-bezier(.2,.9,.3,1.3)}
+  50%{transform:rotate(-24deg);opacity:1}
+  55%,74%{transform:rotate(-22deg);opacity:1;animation-timing-function:cubic-bezier(.5,0,.7,.4)}
+  80%{transform:rotate(0);opacity:1}
+  80.1%,100%{transform:rotate(0);opacity:0}
+}
+@keyframes hR{
+  0%,39.9%{transform:rotate(0);opacity:0}
+  40%{transform:rotate(0);opacity:1;animation-timing-function:cubic-bezier(.2,.9,.3,1.3)}
+  50%{transform:rotate(24deg);opacity:1}
+  55%,74%{transform:rotate(22deg);opacity:1;animation-timing-function:cubic-bezier(.5,0,.7,.4)}
+  80%{transform:rotate(0);opacity:1}
+  80.1%,100%{transform:rotate(0);opacity:0}
+}
+@keyframes hSpark{
+  0%,42%{transform:scale(0) rotate(0);opacity:0}
+  48%{transform:scale(1.2) rotate(45deg);opacity:1}
+  60%,100%{transform:scale(0) rotate(90deg);opacity:0}
+}
+@media (prefers-reduced-motion:reduce){.hyb *{animation:none!important}.hyb .h-fo,.hyb .h-l,.hyb .h-r{opacity:0}.hyb .h-disc{transform:translateY(24px) scale(.95)}}
+
 header.pg{max-width:1440px;margin:0 0 8px}
 header.pg .back{display:inline-block;color:#bbb;text-decoration:none;font-weight:600;margin-bottom:16px}
 header.pg .back:hover{color:#fff}
@@ -355,6 +428,55 @@ h2{color:#fff;font-size:24px;line-height:32px;margin:48px 0 8px}
 </svg>
 </a>
 </template>
+<template id="hyb-tpl">
+<a class="gc-badge hyb" href="https://pixelproject68.github.io/prototypes/mooon-gift-card-7f3k2/" aria-label="Подарочные карты mooon">
+<svg viewBox="0 0 100 100" aria-hidden="true">
+  <defs>
+    <clipPath id="hc"><circle cx="50" cy="52" r="20"/></clipPath>
+    <clipPath id="hEnvClip"><rect x="0" y="0" width="100" height="93"/></clipPath>
+    <linearGradient id="hEnvG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4A37A6"/><stop offset="1" stop-color="#2E1F74"/></linearGradient>
+    <linearGradient id="hFlapG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5440B8"/><stop offset="1" stop-color="#3B2A86"/></linearGradient>
+    <pattern id="hMoons" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1" fill="#F77FAA"/></pattern>
+  </defs>
+  <!-- задник и открытый клапан: уходят вниз, когда карта вышла -->
+  <g class="h-leave"><g class="h-wig">
+    <path d="M20 52h60a2 2 0 0 1 2 2v34a6 6 0 0 1-6 6H24a6 6 0 0 1-6-6V54a2 2 0 0 1 2-2z" fill="#24165A"/>
+    <g class="h-fo">
+      <path d="M18 52 L50 27 Q51.5 26 53 27 L82 52 Z" fill="#F0508A"/>
+      <path d="M18 52 L50 27 Q51.5 26 53 27 L82 52 Z" fill="url(#hMoons)" opacity=".6"/>
+    </g>
+  </g></g>
+  <!-- искры раскрытия веера -->
+  <g class="h-spark">
+    <g transform="translate(14 28)"><path d="M0 -4C.5-.5 .5-.5 4 0C.5 .5 .5 .5 0 4C-.5 .5-.5 .5-4 0C-.5-.5-.5-.5 0-4Z" fill="#F6EFE0"/></g>
+    <g transform="translate(86 32) scale(.8)"><path d="M0 -4C.5-.5 .5-.5 4 0C.5 .5 .5 .5 0 4C-.5 .5-.5 .5-4 0C-.5-.5-.5-.5 0-4Z" fill="#85F4D1"/></g>
+    <g transform="translate(50 14) scale(.9)"><path d="M0 -4C.5-.5 .5-.5 4 0C.5 .5 .5 .5 0 4C-.5 .5-.5 .5-4 0C-.5-.5-.5-.5 0-4Z" fill="#F5891F"/></g>
+    <g transform="translate(88 68) scale(.7)"><path d="M0 -4C.5-.5 .5-.5 4 0C.5 .5 .5 .5 0 4C-.5 .5-.5 .5-4 0C-.5-.5-.5-.5 0-4Z" fill="#F0508A"/></g>
+  </g>
+  <!-- веер: боковые карты за диском, диск внутри конверта до раскрытия -->
+  <g clip-path="url(#hEnvClip)">
+    <g class="h-l"><circle cx="50" cy="53.5" r="20" fill="#000" opacity=".3"/><g clip-path="url(#hc)"><image href="img/card-orange-150.png" x="30" y="32" width="40" height="40"/></g><circle cx="50" cy="52" r="19.6" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width=".8"/></g>
+    <g class="h-r"><circle cx="50" cy="53.5" r="20" fill="#000" opacity=".3"/><g clip-path="url(#hc)"><image href="img/card-violet-150.png" x="30" y="32" width="40" height="40"/></g><circle cx="50" cy="52" r="19.6" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width=".8"/></g>
+    <g class="h-disc"><circle cx="50" cy="54" r="20" fill="#000" opacity=".3"/><g clip-path="url(#hc)"><image href="img/card-160.webp" x="30" y="32" width="40" height="40"/></g><circle cx="50" cy="52" r="19.6" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width=".8"/></g>
+  </g>
+  <!-- перед конверта, закрытый клапан и печать -->
+  <g class="h-leave"><g class="h-wig">
+    <path d="M18 52 L50 76 L82 52 V88 a6 6 0 0 1-6 6 H24 a6 6 0 0 1-6-6 Z" fill="url(#hEnvG)"/>
+    <path d="M18 88 L44 70 M82 88 L56 70" stroke="#1E1250" stroke-opacity=".55" stroke-width="1"/>
+    <path d="M18 52 L50 76 L82 52" fill="none" stroke="#6E5BD0" stroke-opacity=".7" stroke-width=".8"/>
+    <g class="h-fc">
+      <path d="M18 52 H82 L53 76.5 Q50 79 47 76.5 Z" fill="url(#hFlapG)"/>
+      <path d="M18 52 H82" stroke="#7C68E0" stroke-opacity=".6" stroke-width=".8"/>
+    </g>
+    <g class="h-seal">
+      <circle cx="50" cy="74.5" r="7.5" fill="#0F052D" opacity=".35"/>
+      <circle cx="50" cy="73" r="7.5" fill="#F6EFE0"/>
+      <circle cx="50" cy="73" r="7" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width=".5"/>
+    </g>
+  </g></g>
+</svg>
+</a>
+</template>
 <template id="txt-tpl">
 <a class="gc-word" href="https://pixelproject68.github.io/prototypes/mooon-gift-card-7f3k2/" aria-label="Подарочные карты mooon">п<span class="moon" aria-hidden="true"><i class="m-face"></i><i class="c-face"></i></span>дарок</a>
 </template>
@@ -399,19 +521,19 @@ h2{color:#fff;font-size:24px;line-height:32px;margin:48px 0 8px}
 </div>
 
 <script>
-const V=[['bw-tpl','В2. Карта с бантом'],['fan-tpl','В3. Веер карт'],['txt-tpl','В4. Луна в слове «подарок»'],['sheen-tpl','В5. Текст с бликом'],['new-tpl','В6. Текст + new'],['envnew-tpl','В7. Конверт + new'],['new8-tpl','В8. Текст + new, пульс при первом заходе']];
+const V=[['bw-tpl','В2. Карта с бантом'],['fan-tpl','В3. Веер карт'],['txt-tpl','В4. Луна в слове «подарок»'],['sheen-tpl','В5. Текст с бликом'],['new-tpl','В6. Текст + new'],['envnew-tpl','В7. Конверт + new'],['new8-tpl','В8. Текст + new, пульс при первом заходе'],['hyb-tpl','В9. Конверт + new, раскрывается в веер']];
 const sb=document.getElementById('scaleBox'), mh=document.getElementById('moreHeaders'), rowA=document.getElementById('rowA');
 sb.querySelectorAll('[data-badge]').forEach(e=>e.dataset.badge='gc-tpl'); rowA.querySelectorAll('[data-badge]').forEach(e=>e.dataset.badge='gc-tpl');
 rowA.insertAdjacentHTML('beforebegin','<div class="variant-title">В1. Конверт</div>');
 let anchor=rowA;
 V.forEach(([id,t])=>{ const h=document.createElement('div'); h.className='variant-title'; h.textContent=t; mh.appendChild(h);
   const c=sb.cloneNode(true); c.removeAttribute('id'); c.classList.add('sbx'); c.querySelector('#stage').removeAttribute('id'); c.querySelectorAll('[data-badge]').forEach(e=>e.dataset.badge=id); mh.appendChild(c);
-  const r=rowA.cloneNode(true); r.removeAttribute('id'); r.querySelectorAll('[data-badge]').forEach(e=>e.dataset.badge=id); if(id==='new-tpl'||id==='envnew-tpl'||id==='new8-tpl') r.querySelector('.mh').classList.add('dot'); if(id==='new8-tpl'){ const mh=r.querySelector('.mh'); mh.classList.add('once'); mh.querySelector('.bgm').addEventListener('click',()=>mh.classList.remove('dot')); }
+  const r=rowA.cloneNode(true); r.removeAttribute('id'); r.querySelectorAll('[data-badge]').forEach(e=>e.dataset.badge=id); if(id==='new-tpl'||id==='envnew-tpl'||id==='new8-tpl'||id==='hyb-tpl') r.querySelector('.mh').classList.add('dot'); if(id==='new8-tpl'){ const mh=r.querySelector('.mh'); mh.classList.add('once'); mh.querySelector('.bgm').addEventListener('click',()=>mh.classList.remove('dot')); }
   const tt=document.createElement('div'); tt.className='variant-title'; tt.textContent=t; anchor.after(tt); tt.after(r); anchor=r; });
 let n=0;
 document.querySelectorAll('[data-badge]').forEach(slot=>{
-  const bid=slot.dataset.badge||'gc-tpl'; const isEnvNew=bid==='envnew-tpl';
-  const tpl=document.getElementById(isEnvNew?'gc-tpl':bid);
+  const bid=slot.dataset.badge||'gc-tpl'; const isEnvNew=bid==='envnew-tpl'||bid==='hyb-tpl';
+  const tpl=document.getElementById(bid==='envnew-tpl'?'gc-tpl':bid);
   const node=tpl.content.cloneNode(true);
   if(isEnvNew){ const b=document.createElement('b'); b.className='gc-new'; b.textContent='new'; slot.classList.add('envnew'); slot._pill=b; }
   if(bid==='sheen-tpl'||bid==='new-tpl'||bid==='new8-tpl'){ if(slot.classList.contains('gc-slot')) slot.classList.add('txt'); if(slot.classList.contains('gc')){slot.classList.remove('gc');slot.classList.add('txt');} }
