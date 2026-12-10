@@ -732,9 +732,8 @@ textarea::placeholder {
 }
 .tot b {
   font-size: 30px;
-  font-weight: 700;
-  letter-spacing: -.03em;
-  font-variant-numeric: tabular-nums
+  font-weight: 600;
+  letter-spacing: 0
 }
 /* зум к карте = сдвиг + масштаб от 0 0: оба анимируются вместе, точка зума не прыгает при переходе с карты на карту */
 .hl {
