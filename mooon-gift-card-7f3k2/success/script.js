@@ -928,7 +928,7 @@ ${strip(p+'el',130,100.89,.606,-.796,7,'#fff',.22)}${strip(p+'er',390,100.89,-.6
       b.innerHTML = ICON_COPY
     }, 1800)
   };
-  const ICON_COPY = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="5.5" width="8" height="8" rx="1.8"/><path d="M10.5 3.8V3.5a1.5 1.5 0 0 0-1.5-1.5H3.8A1.8 1.8 0 0 0 2 3.8V9a1.5 1.5 0 0 0 1.5 1.5H4"/></svg>';
+  const ICON_COPY = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="7.333" height="7.333" rx="1.667"/><path d="M10 6V4.333c0-.92-.746-1.667-1.667-1.667h-4c-.92 0-1.666.746-1.666 1.667v4C2.667 9.253 3.413 10 4.333 10H6"/></svg>';
   $('#again').onclick = () => {
     location.href = '../?design'
   };

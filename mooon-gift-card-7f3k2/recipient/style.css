@@ -90,6 +90,15 @@
   --chip-on: rgba(255, 255, 255, .92);
   --step-done: rgba(13, 13, 14, .12);
   --step-line: rgba(13, 13, 14, .32);
+  --amt: rgba(255, 255, 255, .3);
+  --amt-line: rgba(255, 255, 255, .6);
+  --nc: rgba(255, 255, 255, .58);
+  --nc-line: rgba(255, 255, 255, .8);
+  --cpb: rgba(13, 13, 14, .14);
+  --ghl: rgba(13, 13, 14, .2);
+  --t1: #17171a;
+  --t2: #5a5a5e;
+  --t3: #59595e;
   --glass: rgba(255, 255, 255, .38);
   --glass-line: rgba(255, 255, 255, .8);
   --glow: .3;
@@ -134,6 +143,15 @@
     --chip-on: rgba(255, 255, 255, .16);
     --step-done: rgba(255, 255, 255, .14);
     --step-line: rgba(255, 255, 255, .4);
+    --amt: rgba(255, 255, 255, .08);
+    --amt-line: rgba(255, 255, 255, .18);
+    --nc: rgba(255, 255, 255, .08);
+    --nc-line: rgba(255, 255, 255, .16);
+    --cpb: rgba(183, 166, 245, .14);
+    --ghl: rgba(255, 255, 255, .2);
+    --t1: #f2f0ec;
+    --t2: #a8a6ae;
+    --t3: #a8a6ae;
     --glass: rgba(255, 255, 255, .1);
     --glass-line: rgba(255, 255, 255, .22);
     --glow: .375;
@@ -175,6 +193,15 @@
   --chip-on: rgba(255, 255, 255, .16);
   --step-done: rgba(255, 255, 255, .14);
   --step-line: rgba(255, 255, 255, .4);
+  --amt: rgba(255, 255, 255, .08);
+  --amt-line: rgba(255, 255, 255, .18);
+  --nc: rgba(255, 255, 255, .08);
+  --nc-line: rgba(255, 255, 255, .16);
+  --cpb: rgba(183, 166, 245, .14);
+  --ghl: rgba(255, 255, 255, .2);
+  --t1: #f2f0ec;
+  --t2: #a8a6ae;
+  --t3: #a8a6ae;
   --glass: rgba(255, 255, 255, .1);
   --glass-line: rgba(255, 255, 255, .22);
   --glow: .375;
@@ -1657,6 +1684,15 @@ input, textarea {
 .mbadge {
   display: none
 }
+.app:not(.m) .badge {
+  min-width: 0;
+  background: var(--amt);
+  border-color: var(--amt-line);
+  font-weight: 600;
+  letter-spacing: 0;
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px)
+}
 /* ── мобилка ── */
 .app.m .mbadge {
   display: grid;
@@ -1672,6 +1708,16 @@ input, textarea {
   place-items: center;
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px)
+}
+.app.m .mbadge {
+  height: 38px;
+  min-width: 0;
+  font-size: 20px;
+  letter-spacing: 0;
+  background: var(--amt);
+  border-color: var(--amt-line);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px)
 }
 /* ── вход и регистрация (10а–10д) ── */
 .al {

@@ -19,7 +19,7 @@
   --sel:#442d7c; --on-sel:#f2f0ec; --bg:#f3f0eb; --ink:#0d0d0e; --sec:#5f5d63; --mute:#a29ea8; --violet:#442d7c; --on-violet:#f2f0ec; --danger:#c43a4b;
   --field:rgba(255,255,255,.58); --field-line:rgba(255,255,255,.85); --field-focus:rgba(70,48,127,.55);
   --card:rgba(255,255,255,.97); --card-ink:#0d0d0e; --hair:rgba(13,13,14,.1); --hair-2:rgba(13,13,14,.2);
-  --chip:rgba(255,255,255,.55); --chip-on:rgba(255,255,255,.92); --step-done:rgba(13,13,14,.12); --step-line:rgba(13,13,14,.32);
+  --chip:rgba(255,255,255,.55); --chip-on:rgba(255,255,255,.92); --step-done:rgba(13,13,14,.12); --step-line:rgba(13,13,14,.32); --amt:rgba(255,255,255,.3); --amt-line:rgba(255,255,255,.6); --nc:rgba(255,255,255,.58); --nc-line:rgba(255,255,255,.8); --cpb:rgba(13,13,14,.14); --ghl:rgba(13,13,14,.2); --t1:#17171a; --t2:#5a5a5e; --t3:#59595e;
   --glass:rgba(255,255,255,.38); --glass-line:rgba(255,255,255,.8); --glow:.3; --shadow:rgba(60,30,60,.16);
   --b1:#f3b2c6; --b2:#d9d2ee; --b3:#f7d7b9; --b4:#f0bcc0; --b5:#f9e6cf;
   --c1a:#dbe6ff; --c1b:#8aaaee; --c2a:#f3e8fe; --c2b:#c3a4f2; --cardline:rgba(255,255,255,.85);
@@ -31,7 +31,7 @@
   --sel:#f2f0ec; --on-sel:#1a1426; --bg:#141213; --ink:#f2f0ec; --sec:#aaa6b2; --mute:#6f6b78; --violet:#442d7c; --on-violet:#f2f0ec; --danger:#ff7a8a;
   --field:rgba(255,255,255,.07); --field-line:rgba(255,255,255,.16); --field-focus:rgba(170,140,255,.7);
   --card:#1c1b20; --card-ink:#f2f0ec; --hair:rgba(255,255,255,.12); --hair-2:rgba(255,255,255,.22);
-  --chip:rgba(255,255,255,.07); --chip-on:rgba(255,255,255,.16); --step-done:rgba(255,255,255,.14); --step-line:rgba(255,255,255,.4);
+  --chip:rgba(255,255,255,.07); --chip-on:rgba(255,255,255,.16); --step-done:rgba(255,255,255,.14); --step-line:rgba(255,255,255,.4); --amt:rgba(255,255,255,.08); --amt-line:rgba(255,255,255,.18); --nc:rgba(255,255,255,.08); --nc-line:rgba(255,255,255,.16); --cpb:rgba(183,166,245,.14); --ghl:rgba(255,255,255,.2); --t1:#f2f0ec; --t2:#a8a6ae; --t3:#a8a6ae;
   --glass:rgba(255,255,255,.1); --glass-line:rgba(255,255,255,.22); --glow:.375; --shadow:rgba(0,0,0,.5);
   --b1:#7c3b55; --b2:#34305f; --b3:#5d4033; --b4:#7a4a4b; --b5:#6b5240;
   --c1a:#7eaaff; --c1b:#2f50d1; --c2a:#cc9ff6; --c2b:#6a3fc1; --cardline:rgba(255,255,255,.3);
@@ -40,7 +40,7 @@
   --sel:#f2f0ec; --on-sel:#1a1426; --bg:#141213; --ink:#f2f0ec; --sec:#aaa6b2; --mute:#6f6b78; --violet:#442d7c; --on-violet:#f2f0ec; --danger:#ff7a8a;
   --field:rgba(255,255,255,.07); --field-line:rgba(255,255,255,.16); --field-focus:rgba(170,140,255,.7);
   --card:#1c1b20; --card-ink:#f2f0ec; --hair:rgba(255,255,255,.12); --hair-2:rgba(255,255,255,.22);
-  --chip:rgba(255,255,255,.07); --chip-on:rgba(255,255,255,.16); --step-done:rgba(255,255,255,.14); --step-line:rgba(255,255,255,.4);
+  --chip:rgba(255,255,255,.07); --chip-on:rgba(255,255,255,.16); --step-done:rgba(255,255,255,.14); --step-line:rgba(255,255,255,.4); --amt:rgba(255,255,255,.08); --amt-line:rgba(255,255,255,.18); --nc:rgba(255,255,255,.08); --nc-line:rgba(255,255,255,.16); --cpb:rgba(183,166,245,.14); --ghl:rgba(255,255,255,.2); --t1:#f2f0ec; --t2:#a8a6ae; --t3:#a8a6ae;
   --glass:rgba(255,255,255,.1); --glass-line:rgba(255,255,255,.22); --glow:.375; --shadow:rgba(0,0,0,.5);
   --b1:#7c3b55; --b2:#34305f; --b3:#5d4033; --b4:#7a4a4b; --b5:#6b5240;
   --c1a:#7eaaff; --c1b:#2f50d1; --c2a:#cc9ff6; --c2b:#6a3fc1; --cardline:rgba(255,255,255,.3);
@@ -705,7 +705,7 @@ input,textarea{font:inherit;color:inherit;border:0;outline:0;background:none}
 .scr[data-s=woow] .w1{position:absolute;left:370px;right:370px;top:654px;text-align:center;text-wrap:balance;font-size:20px;line-height:28px;color:var(--sec);letter-spacing:-.01em}
 
 .scr[data-s=woow] .pillc{left:50%;top:calc(706px + var(--wx,0px));margin-left:-90px;width:180px;padding:0}
-.chipb{min-width:100px;height:38px;padding:0 12px;border-radius:12px;background:var(--chip-on);border:1px solid var(--glass-line);font-size:20px;font-weight:500;display:grid;place-items:center}
+.chipb{min-width:100px;height:38px;padding:0 12px;border-radius:12px;background:var(--chip-on);border:1px solid var(--glass-line);font-size:20px;font-weight:500;display:grid;place-items:center}.app:not(.m) .badge,.chipb{min-width:0;background:var(--amt);border-color:var(--amt-line);font-weight:600;letter-spacing:0;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
 
 .scr[data-s=msg] .ttl.r{top:239px}
 .mcol{position:absolute;left:692px;top:325px;width:490px;display:flex;flex-direction:column;align-items:flex-start;gap:32px}
@@ -731,7 +731,7 @@ input,textarea{font:inherit;color:inherit;border:0;outline:0;background:none}
 .gh.l{left:692px}.gh.r{left:943px}
 .gh .spin2{display:none;width:16px;height:16px;border-radius:50%;border:2px solid var(--hair-2);border-top-color:var(--ink);animation:rot .8s linear infinite}
 .gh.busy .gi{display:none}.gh.busy .spin2{display:block}
-.gh.okk svg.gi{color:var(--violet)}
+.gh.okk svg.gi{color:var(--violet)}.scr[data-s=card] .ttl.r{top:170px;line-height:44px;letter-spacing:-.02em;color:var(--t1)}.scr[data-s=card] .csub{top:224px;line-height:30px;letter-spacing:0;color:var(--t2)}.scr[data-s=card] .ncard{height:auto;padding:20px 24px;border-radius:16px;background:var(--nc);border-color:var(--nc-line);-webkit-backdrop-filter:none;backdrop-filter:none}.scr[data-s=card] .ncard small{font-weight:500;line-height:16px;color:var(--t2);opacity:1}.scr[data-s=card] .ncard .num{height:32px;font-size:22px;line-height:32px;font-weight:500;letter-spacing:0;color:var(--t1)}.scr[data-s=card] .ncard .cp{width:30px;height:32px;border-radius:15px;background:var(--cpb);color:var(--ink)}.scr[data-s=card] .ncard .cp svg{width:16px;height:16px}.scr[data-s=card] .ncard .exp{margin-top:8px;font-size:14px;line-height:16px;color:var(--t2)}.scr[data-s=card].snd .ncard{height:auto;display:block;padding:20px 24px}.scr[data-s=card] .pbig{color:#fff;box-shadow:0 18px 40px -14px rgba(70,48,127,.55)}.scr[data-s=card] .hint{top:506px;font-size:14px;line-height:20px;letter-spacing:0;color:var(--t3)}.scr[data-s=card] .gh{top:538px;height:52px;border-radius:26px;background:none;border-color:var(--ghl);gap:8px;font-weight:600;line-height:24px;letter-spacing:0}.scr[data-s=card] .gh svg{width:20px;height:20px}
 
 /* модалки получателя */
 #ov2{position:absolute;inset:-2200px;z-index:60;background:var(--scrim);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);opacity:0;pointer-events:none;transition:opacity .35s var(--ease)}
@@ -821,7 +821,7 @@ body.demo #demo{display:block}
 .app.m .scr[data-s=card] .ncard .num{font-size:20px}
 .app.m .scr[data-s=card] .pbig{margin-top:28px;width:100%}
 .app.m .scr[data-s=card] .hint{display:none}
-.app.m .scr[data-s=card] .gh{margin-top:12px;width:100%;height:50px}.app.m .scr[data-s=card].snd .ncard{display:block;height:auto;padding:16px 16px}.app.m .scr[data-s=card].snd .ncard .exp{line-height:16px}
+.app.m .scr[data-s=card] .gh{margin-top:12px;width:100%;height:52px}.app.m .scr[data-s=card] .gh.l{margin-top:20px}.app.m .mbadge{height:38px;min-width:0;font-size:20px;letter-spacing:0;background:var(--amt);border-color:var(--amt-line);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}.app.m .scr[data-s=card] .ttl.r{margin-top:32px;line-height:30px}.app.m .scr[data-s=card] .csub{margin-top:12px;line-height:24px}.app.m .scr[data-s=card] .ncard{margin-top:32px;padding:16px;border-radius:16px}.app.m .scr[data-s=card] .ncard .num{font-size:18px}.app.m .scr[data-s=card] .ncard .exp{font-size:12px;line-height:14px}.app.m .scr[data-s=card] .pbig{margin-top:32px}.app.m .scr[data-s=card].snd .ncard{display:block;height:auto;padding:16px 16px}.app.m .scr[data-s=card].snd .ncard .exp{line-height:14px}
 .app.m #ov2 .ovc{width:var(--W);height:var(--H)}
 .app.m #gmW,.app.m #gmF{width:auto}
 .app.m #gmW{position:absolute;left:20px;right:20px;bottom:20px;padding:24px 24px 24px;border-radius:32px}
@@ -1466,11 +1466,11 @@ body.demo #demo{display:block}
       <div class="mbadge" id="mbC">100 BYN</div>
       <h1 class="ttl r" data-a>Вас ждут великие дела!</h1>
       <p class="csub" id="csub" data-a>Подарочная карта mooon на 100 BYN</p>
-      <div class="ncard" data-a><small>Номер карты</small><div class="num"><span>0101 0101 1100 1010</span><button class="cp" id="cp" aria-label="Скопировать номер"><svg class="i1" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="5.5" width="8" height="8" rx="1.8"/><path d="M10.5 3.8V3.5a1.5 1.5 0 0 0-1.5-1.5H3.8A1.8 1.8 0 0 0 2 3.8V9a1.5 1.5 0 0 0 1.5 1.5H4"/></svg></button></div><div class="exp" id="exp">Срок действия: с 22.10.2026 до 22.10.2027</div></div>
+      <div class="ncard" data-a><small>Номер карты</small><div class="num"><span>0101 0101 1100 1010</span><button class="cp" id="cp" aria-label="Скопировать номер"><svg class="i1" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="7.333" height="7.333" rx="1.667"/><path d="M10 6V4.333c0-.92-.746-1.667-1.667-1.667h-4c-.92 0-1.666.746-1.666 1.667v4C2.667 9.253 3.413 10 4.333 10H6"/></svg></button></div><div class="exp" id="exp">Срок действия: с 22.10.2026 до 22.10.2027</div></div>
       <button class="pbig" id="toProf" data-a>Сохранить в профиле</button>
       <p class="hint" data-a>Войдите или создайте профиль – карта добавится автоматически</p>
-      <button class="gh l" id="dlB" data-a><svg class="gi" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v9m0 0l-3.5-3.5M10 12l3.5-3.5M3.5 15.5h13"/></svg><span class="spin2"></span>Скачать</button>
-      <button class="gh r" id="wlB" data-a><svg class="gi" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="14" height="11" rx="2.4"/><path d="M3.5 8.5h13M5 5V4.3C5 3.6 5.6 3 6.3 3h7.4c.7 0 1.3.6 1.3 1.3V5"/></svg>Добавить в Wallet</button>
+      <button class="gh l" id="dlB" data-a><svg class="gi" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 13.75v1.875c0 1.036.84 1.875 1.875 1.875h11.25c1.036 0 1.875-.84 1.875-1.875V13.75M6.25 10 10 13.75 13.75 10M10 13.75V2.5"/></svg><span class="spin2"></span>Скачать</button>
+      <button class="gh r" id="wlB" data-a><svg class="gi" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 10c0-1.036-.84-1.875-1.875-1.875H12.5a2.5 2.5 0 0 1-5 0H4.375C3.339 8.125 2.5 8.964 2.5 10m15 0v5c0 1.036-.84 1.875-1.875 1.875H4.375A1.875 1.875 0 0 1 2.5 15v-5m15 0V7.5m-15 2.5V7.5m15 0c0-1.036-.84-1.875-1.875-1.875H4.375C3.339 5.625 2.5 6.464 2.5 7.5m15 0V5c0-1.036-.84-1.875-1.875-1.875H4.375C3.339 3.125 2.5 3.964 2.5 5v2.5"/></svg>Добавить в Wallet</button>
     </section>
 
     <!-- 11 · О КАРТАХ -->
@@ -2230,7 +2230,7 @@ $('#lnk').onclick=async()=>{const b=$('#lnk');if(b.classList.contains('dis'))ret
 $('#cpL').onclick=()=>{try{navigator.clipboard&&navigator.clipboard.writeText(LINK_SAMPLE)}catch(_){}
   const b=$('#cpL');b.classList.add('ok');b.innerHTML='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 10.5l3.8 3.8L16 6.5"/></svg>';sfx('ok');
   setTimeout(()=>{b.classList.remove('ok');b.innerHTML=ICON_COPY},1800)};
-const ICON_COPY='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="5.5" width="8" height="8" rx="1.8"/><path d="M10.5 3.8V3.5a1.5 1.5 0 0 0-1.5-1.5H3.8A1.8 1.8 0 0 0 2 3.8V9a1.5 1.5 0 0 0 1.5 1.5H4"/></svg>';
+const ICON_COPY='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="7.333" height="7.333" rx="1.667"/><path d="M10 6V4.333c0-.92-.746-1.667-1.667-1.667h-4c-.92 0-1.666.746-1.666 1.667v4C2.667 9.253 3.413 10 4.333 10H6"/></svg>';
 $('#again').onclick=()=>start();$('#dl').onclick=()=>{const b=$('#dl');b.classList.add('done');$('#dlT').textContent='Скачано';setTimeout(()=>{b.classList.remove('done');$('#dlT').textContent='Скачать карту'},2200)};/* 01.12: вход «Успеха» – каскад (.enter) и конфетти от диска через 120 мс */let doneT=0;function doneIn(b){const k=statusKey();renderDone(k==='a'&&S.fresh&&!DEMO.force?'g':k);b.classList.add('enter');clearTimeout(doneT);doneT=setTimeout(()=>b.classList.remove('enter'),1600);if(!RM)setTimeout(()=>{if(S.screen!=='done')return;const t=target(S.design,'done');confettiBurst(t.cx,t.cy,t.d/2)},120)}
 
 /* ── оплата ── */
