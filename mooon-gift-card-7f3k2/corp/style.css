@@ -447,12 +447,13 @@ textarea {
     background: var(--glass);
     border: 1px solid var(--glass-line);
     display: flex;
-    padding: 4px;
+    padding: 3px;
     gap: 4px;
     transition: opacity .4s
 }
 
 .theme button {
+    flex: none;
     width: 30px;
     height: 30px;
     border-radius: 50%;
@@ -908,7 +909,7 @@ textarea::placeholder {
     top: auto;
     width: 76px;
     height: 42px;
-    padding: 4px;
+    padding: 3px;
     gap: 0;
     opacity: 1;
     pointer-events: inherit;
