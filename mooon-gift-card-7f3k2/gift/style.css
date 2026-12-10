@@ -390,6 +390,9 @@ input, textarea {
   left: 90px;
   top: 44px
 }
+.app[data-s="card"]:not(.m) .logo {
+  top: 37px
+}
 /* home header */
 .theme {
   position: absolute;
@@ -430,7 +433,7 @@ input, textarea {
 .hab {
   position: absolute;
   right: 90px;
-  top: 46px;
+  top: 39px;
   font-size: 18px;
   line-height: 24px;
   color: #313131;
