@@ -1213,9 +1213,21 @@ textarea::placeholder {
 
 /* шапка на «О картах»: меню и тема как на главной, без крестика и шагов */
 .nav a.on {
-    color: var(--ab-navon);
-    font-weight: 600;
-    opacity: 1
+    color: var(--ink);
+    position: relative
+}
+
+.nav a.on::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 100%;
+    width: 6px;
+    height: 6px;
+    margin: 4px 0 0 -3px;
+    border-radius: 50%;
+    background: var(--ab-navon);
+    pointer-events: none
 }
 
 .nav a.on:hover {
@@ -1224,7 +1236,20 @@ textarea::placeholder {
 
 /* мобилка: проверка баланса */
 .app.m .mmenu a.on span {
-    color: var(--ab-navon)
+    position: relative
+}
+
+.app.m .mmenu a.on span::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 100%;
+    width: 6px;
+    height: 6px;
+    margin: 4px 0 0 -3px;
+    border-radius: 50%;
+    background: var(--ab-navon);
+    pointer-events: none
 }
 
 /* точки каруселей пластика: один цвет текста, 20% и 60%, размер 6 (Figma 17.11) */

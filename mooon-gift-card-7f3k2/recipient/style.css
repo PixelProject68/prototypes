@@ -402,11 +402,12 @@ input, textarea {
   background: var(--glass);
   border: 1px solid var(--glass-line);
   display: flex;
-  padding: 4px;
+  padding: 3px;
   gap: 4px;
   transition: opacity .4s
 }
 .theme button {
+  flex: none;
   width: 30px;
   height: 30px;
   border-radius: 50%;
@@ -1792,9 +1793,20 @@ input, textarea {
 }
 /* шапка на «О картах»: меню и тема как на главной, без крестика и шагов */
 .nav a.on {
-  color: var(--ab-navon);
-  font-weight: 600;
-  opacity: 1
+  color: var(--ink);
+  position: relative
+}
+.nav a.on::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  width: 6px;
+  height: 6px;
+  margin: 4px 0 0 -3px;
+  border-radius: 50%;
+  background: var(--ab-navon);
+  pointer-events: none
 }
 .nav a.on:hover {
   text-decoration: none

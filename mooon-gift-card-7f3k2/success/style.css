@@ -380,11 +380,12 @@ input, textarea {
   background: var(--glass);
   border: 1px solid var(--glass-line);
   display: flex;
-  padding: 4px;
+  padding: 3px;
   gap: 4px;
   transition: opacity .4s
 }
 .theme button {
+  flex: none;
   width: 30px;
   height: 30px;
   border-radius: 50%;
@@ -1720,6 +1721,20 @@ body.demo #demo {
   height: 52px;
   padding: 0;
   border-radius: 26px
+}
+.gbt.again {
+  background: var(--violet);
+  color: var(--on-violet);
+  border-color: transparent;
+  box-shadow: 0 18px 40px -14px rgba(70, 48, 127, .55);
+  transition: transform .35s var(--spring), filter .2s
+}
+.gbt.again:hover {
+  background: var(--violet);
+  filter: brightness(1.08)
+}
+.gbt.again:active {
+  filter: brightness(.86)
 }
 .app.m .scr[data-s=done] .lnk {
   left: 0;
